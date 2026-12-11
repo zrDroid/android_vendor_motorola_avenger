@@ -1,8 +1,41 @@
-﻿# Generated marvel vendor tree for stock A171WEH.36-31.
+# Generated marvel vendor tree for stock A171WEH.36-31.
 # Source: verified /vendor and /odm payload from vendor_a_stock.img.
 # Do not add comments inside PRODUCT_COPY_FILES.
 
 PRODUCT_SOONG_NAMESPACES += vendor/motorola/marvel
+
+# RETEU APKs, APEX and VINTF fragments have their own package rules.
+PRODUCT_PACKAGES += \
+    marvel_reteu_vintf_fragments \
+    marvel_reteu_qspa_vintf \
+    marvel_widevine_apex \
+    marvel_reteu_apk_CACertService \
+    marvel_reteu_apk_CneApp \
+    marvel_reteu_apk_IWlanService \
+    marvel_reteu_apk_TimeService \
+    marvel_reteu_apk_TxPwrAdmin \
+    marvel_reteu_apk_MotoFrameworkResOverlayHWDualSim \
+    marvel_reteu_apk_MotoFrameworkResOverlayVendorCommon \
+    marvel_reteu_apk_MotoFrameworkResOverlayWFD \
+    marvel_reteu_apk_SecureElementResTarget_Vendor \
+    marvel_reteu_apk_SystemUI__auto_generated_rro_vendor \
+    marvel_reteu_apk_WifiRes6GhzEnable \
+    marvel_reteu_apk_WifiResSoftap80211axEnable \
+    marvel_reteu_apk_framework-res__auto_generated_rro_vendor \
+    marvel_reteu_gralloc.default \
+    marvel_reteu_libeffects \
+    marvel_reteu_libreference-ril \
+    marvel_reteu_libril \
+    marvel_reteu_libclearkeycasplugin \
+    marvel_reteu_libdrmclearkeyplugin \
+    marvel_reteu_libbundlewrapper \
+    marvel_reteu_libdownmix \
+    marvel_reteu_libdynproc \
+    marvel_reteu_libeffectproxy \
+    marvel_reteu_libhapticgenerator \
+    marvel_reteu_libldnhncr \
+    marvel_reteu_libreverbwrapper \
+    marvel_reteu_libvisualizer
 
 PRODUCT_PACKAGES += \
     marvel_vendor_motobox \
@@ -16,7 +49,6 @@ PRODUCT_PACKAGES += \
     marvel_vendor_symlink_03 \
     marvel_vendor_symlink_04 \
     marvel_vendor_symlink_05 \
-    marvel_vendor_symlink_06 \
     marvel_vendor_symlink_07 \
     marvel_vendor_symlink_08 \
     marvel_vendor_symlink_09 \
@@ -96,22 +128,6 @@ PRODUCT_PACKAGES += \
     marvel_vendor_symlink_83
 
 PRODUCT_COPY_FILES += \
-    vendor/motorola/marvel/proprietary/vendor/apex/com.google.android.widevine.nonupdatable.apex:$(TARGET_COPY_OUT_VENDOR)/apex/com.google.android.widevine.nonupdatable.apex \
-    vendor/motorola/marvel/proprietary/vendor/app/CACertService/CACertService.apk:$(TARGET_COPY_OUT_VENDOR)/app/CACertService/CACertService.apk \
-    vendor/motorola/marvel/proprietary/vendor/app/CACertService/oat/arm64/CACertService.odex:$(TARGET_COPY_OUT_VENDOR)/app/CACertService/oat/arm64/CACertService.odex \
-    vendor/motorola/marvel/proprietary/vendor/app/CACertService/oat/arm64/CACertService.vdex:$(TARGET_COPY_OUT_VENDOR)/app/CACertService/oat/arm64/CACertService.vdex \
-    vendor/motorola/marvel/proprietary/vendor/app/CneApp/CneApp.apk:$(TARGET_COPY_OUT_VENDOR)/app/CneApp/CneApp.apk \
-    vendor/motorola/marvel/proprietary/vendor/app/CneApp/oat/arm64/CneApp.odex:$(TARGET_COPY_OUT_VENDOR)/app/CneApp/oat/arm64/CneApp.odex \
-    vendor/motorola/marvel/proprietary/vendor/app/CneApp/oat/arm64/CneApp.vdex:$(TARGET_COPY_OUT_VENDOR)/app/CneApp/oat/arm64/CneApp.vdex \
-    vendor/motorola/marvel/proprietary/vendor/app/IWlanService/IWlanService.apk:$(TARGET_COPY_OUT_VENDOR)/app/IWlanService/IWlanService.apk \
-    vendor/motorola/marvel/proprietary/vendor/app/IWlanService/oat/arm64/IWlanService.odex:$(TARGET_COPY_OUT_VENDOR)/app/IWlanService/oat/arm64/IWlanService.odex \
-    vendor/motorola/marvel/proprietary/vendor/app/IWlanService/oat/arm64/IWlanService.vdex:$(TARGET_COPY_OUT_VENDOR)/app/IWlanService/oat/arm64/IWlanService.vdex \
-    vendor/motorola/marvel/proprietary/vendor/app/TimeService/TimeService.apk:$(TARGET_COPY_OUT_VENDOR)/app/TimeService/TimeService.apk \
-    vendor/motorola/marvel/proprietary/vendor/app/TimeService/oat/arm64/TimeService.odex:$(TARGET_COPY_OUT_VENDOR)/app/TimeService/oat/arm64/TimeService.odex \
-    vendor/motorola/marvel/proprietary/vendor/app/TimeService/oat/arm64/TimeService.vdex:$(TARGET_COPY_OUT_VENDOR)/app/TimeService/oat/arm64/TimeService.vdex \
-    vendor/motorola/marvel/proprietary/vendor/app/TxPwrAdmin/TxPwrAdmin.apk:$(TARGET_COPY_OUT_VENDOR)/app/TxPwrAdmin/TxPwrAdmin.apk \
-    vendor/motorola/marvel/proprietary/vendor/app/TxPwrAdmin/oat/arm64/TxPwrAdmin.odex:$(TARGET_COPY_OUT_VENDOR)/app/TxPwrAdmin/oat/arm64/TxPwrAdmin.odex \
-    vendor/motorola/marvel/proprietary/vendor/app/TxPwrAdmin/oat/arm64/TxPwrAdmin.vdex:$(TARGET_COPY_OUT_VENDOR)/app/TxPwrAdmin/oat/arm64/TxPwrAdmin.vdex \
     vendor/motorola/marvel/proprietary/vendor/bin/ATFWD-daemon:$(TARGET_COPY_OUT_VENDOR)/bin/ATFWD-daemon \
     vendor/motorola/marvel/proprietary/vendor/bin/GPTEE_Sample_client:$(TARGET_COPY_OUT_VENDOR)/bin/GPTEE_Sample_client \
     vendor/motorola/marvel/proprietary/vendor/bin/KmInstallKeybox:$(TARGET_COPY_OUT_VENDOR)/bin/KmInstallKeybox \
@@ -141,7 +157,6 @@ PRODUCT_COPY_FILES += \
     vendor/motorola/marvel/proprietary/vendor/bin/audioadsprpcd:$(TARGET_COPY_OUT_VENDOR)/bin/audioadsprpcd \
     vendor/motorola/marvel/proprietary/vendor/bin/audiodsd2pcmtest:$(TARGET_COPY_OUT_VENDOR)/bin/audiodsd2pcmtest \
     vendor/motorola/marvel/proprietary/vendor/bin/audioflacapp:$(TARGET_COPY_OUT_VENDOR)/bin/audioflacapp \
-    vendor/motorola/marvel/proprietary/vendor/bin/awk:$(TARGET_COPY_OUT_VENDOR)/bin/awk \
     vendor/motorola/marvel/proprietary/vendor/bin/batch:$(TARGET_COPY_OUT_VENDOR)/bin/batch \
     vendor/motorola/marvel/proprietary/vendor/bin/batt_health:$(TARGET_COPY_OUT_VENDOR)/bin/batt_health \
     vendor/motorola/marvel/proprietary/vendor/bin/boringssl_self_test64:$(TARGET_COPY_OUT_VENDOR)/bin/boringssl_self_test64 \
@@ -174,7 +189,6 @@ PRODUCT_COPY_FILES += \
     vendor/motorola/marvel/proprietary/vendor/bin/dpmQmiMgr:$(TARGET_COPY_OUT_VENDOR)/bin/dpmQmiMgr \
     vendor/motorola/marvel/proprietary/vendor/bin/dppdaemon:$(TARGET_COPY_OUT_VENDOR)/bin/dppdaemon \
     vendor/motorola/marvel/proprietary/vendor/bin/dspservice:$(TARGET_COPY_OUT_VENDOR)/bin/dspservice \
-    vendor/motorola/marvel/proprietary/vendor/bin/dumpsys:$(TARGET_COPY_OUT_VENDOR)/bin/dumpsys \
     vendor/motorola/marvel/proprietary/vendor/bin/e_loop:$(TARGET_COPY_OUT_VENDOR)/bin/e_loop \
     vendor/motorola/marvel/proprietary/vendor/bin/early_eth.sh:$(TARGET_COPY_OUT_VENDOR)/bin/early_eth.sh \
     vendor/motorola/marvel/proprietary/vendor/bin/edgnss-daemon:$(TARGET_COPY_OUT_VENDOR)/bin/edgnss-daemon \
@@ -249,7 +263,6 @@ PRODUCT_COPY_FILES += \
     vendor/motorola/marvel/proprietary/vendor/bin/ks:$(TARGET_COPY_OUT_VENDOR)/bin/ks \
     vendor/motorola/marvel/proprietary/vendor/bin/loadalgo:$(TARGET_COPY_OUT_VENDOR)/bin/loadalgo \
     vendor/motorola/marvel/proprietary/vendor/bin/loc_launcher:$(TARGET_COPY_OUT_VENDOR)/bin/loc_launcher \
-    vendor/motorola/marvel/proprietary/vendor/bin/logwrapper:$(TARGET_COPY_OUT_VENDOR)/bin/logwrapper \
     vendor/motorola/marvel/proprietary/vendor/bin/lowi-server:$(TARGET_COPY_OUT_VENDOR)/bin/lowi-server \
     vendor/motorola/marvel/proprietary/vendor/bin/mbm_spy:$(TARGET_COPY_OUT_VENDOR)/bin/mbm_spy \
     vendor/motorola/marvel/proprietary/vendor/bin/mcs_test:$(TARGET_COPY_OUT_VENDOR)/bin/mcs_test \
@@ -304,7 +317,6 @@ PRODUCT_COPY_FILES += \
     vendor/motorola/marvel/proprietary/vendor/bin/rpmbClient:$(TARGET_COPY_OUT_VENDOR)/bin/rpmbClient \
     vendor/motorola/marvel/proprietary/vendor/bin/sensors.qti:$(TARGET_COPY_OUT_VENDOR)/bin/sensors.qti \
     vendor/motorola/marvel/proprietary/vendor/bin/sg_write_buffer:$(TARGET_COPY_OUT_VENDOR)/bin/sg_write_buffer \
-    vendor/motorola/marvel/proprietary/vendor/bin/sh:$(TARGET_COPY_OUT_VENDOR)/bin/sh \
     vendor/motorola/marvel/proprietary/vendor/bin/shsusrd:$(TARGET_COPY_OUT_VENDOR)/bin/shsusrd \
     vendor/motorola/marvel/proprietary/vendor/bin/sigma_dut:$(TARGET_COPY_OUT_VENDOR)/bin/sigma_dut \
     vendor/motorola/marvel/proprietary/vendor/bin/smcinvoke_example:$(TARGET_COPY_OUT_VENDOR)/bin/smcinvoke_example \
@@ -359,7 +371,6 @@ PRODUCT_COPY_FILES += \
     vendor/motorola/marvel/proprietary/vendor/bin/hw/android.hardware.biometrics.fingerprint@2.1-goodixservice:$(TARGET_COPY_OUT_VENDOR)/bin/hw/android.hardware.biometrics.fingerprint@2.1-goodixservice \
     vendor/motorola/marvel/proprietary/vendor/bin/hw/android.hardware.bluetooth@1.1-service-qti:$(TARGET_COPY_OUT_VENDOR)/bin/hw/android.hardware.bluetooth@1.1-service-qti \
     vendor/motorola/marvel/proprietary/vendor/bin/hw/android.hardware.boot-service.qti:$(TARGET_COPY_OUT_VENDOR)/bin/hw/android.hardware.boot-service.qti \
-    vendor/motorola/marvel/proprietary/vendor/bin/hw/android.hardware.cas-service.example:$(TARGET_COPY_OUT_VENDOR)/bin/hw/android.hardware.cas-service.example \
     vendor/motorola/marvel/proprietary/vendor/bin/hw/android.hardware.drm-service.clearkey:$(TARGET_COPY_OUT_VENDOR)/bin/hw/android.hardware.drm-service.clearkey \
     vendor/motorola/marvel/proprietary/vendor/bin/hw/android.hardware.gatekeeper-service-qti:$(TARGET_COPY_OUT_VENDOR)/bin/hw/android.hardware.gatekeeper-service-qti \
     vendor/motorola/marvel/proprietary/vendor/bin/hw/android.hardware.gnss-aidl-service-qti:$(TARGET_COPY_OUT_VENDOR)/bin/hw/android.hardware.gnss-aidl-service-qti \
@@ -447,15 +458,12 @@ PRODUCT_COPY_FILES += \
     vendor/motorola/marvel/proprietary/vendor/etc/clstc_config_library.xml:$(TARGET_COPY_OUT_VENDOR)/etc/clstc_config_library.xml \
     vendor/motorola/marvel/proprietary/vendor/etc/default_volume_tables.xml:$(TARGET_COPY_OUT_VENDOR)/etc/default_volume_tables.xml \
     vendor/motorola/marvel/proprietary/vendor/etc/excluded-input-devices.xml:$(TARGET_COPY_OUT_VENDOR)/etc/excluded-input-devices.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/fs_config_dirs:$(TARGET_COPY_OUT_VENDOR)/etc/fs_config_dirs \
-    vendor/motorola/marvel/proprietary/vendor/etc/fs_config_files:$(TARGET_COPY_OUT_VENDOR)/etc/fs_config_files \
     vendor/motorola/marvel/proprietary/vendor/etc/fstab.qcom:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.qcom \
     vendor/motorola/marvel/proprietary/vendor/etc/fstab.qcom.zram:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.qcom.zram \
     vendor/motorola/marvel/proprietary/vendor/etc/fstab.qcom.zramwb:$(TARGET_COPY_OUT_VENDOR)/etc/fstab.qcom.zramwb \
     vendor/motorola/marvel/proprietary/vendor/etc/gnss_antenna_info.conf:$(TARGET_COPY_OUT_VENDOR)/etc/gnss_antenna_info.conf \
     vendor/motorola/marvel/proprietary/vendor/etc/gpfspath_oem_config.xml:$(TARGET_COPY_OUT_VENDOR)/etc/gpfspath_oem_config.xml \
     vendor/motorola/marvel/proprietary/vendor/etc/gps.conf:$(TARGET_COPY_OUT_VENDOR)/etc/gps.conf \
-    vendor/motorola/marvel/proprietary/vendor/etc/group:$(TARGET_COPY_OUT_VENDOR)/etc/group \
     vendor/motorola/marvel/proprietary/vendor/etc/hal_uuid_map_bnes.xml:$(TARGET_COPY_OUT_VENDOR)/etc/hal_uuid_map_bnes.xml \
     vendor/motorola/marvel/proprietary/vendor/etc/hal_uuid_map_config.xml:$(TARGET_COPY_OUT_VENDOR)/etc/hal_uuid_map_config.xml \
     vendor/motorola/marvel/proprietary/vendor/etc/hal_uuid_map_dnes.xml:$(TARGET_COPY_OUT_VENDOR)/etc/hal_uuid_map_dnes.xml \
@@ -467,7 +475,6 @@ PRODUCT_COPY_FILES += \
     vendor/motorola/marvel/proprietary/vendor/etc/libnfc-nxp-SN220E.conf:$(TARGET_COPY_OUT_VENDOR)/etc/libnfc-nxp-SN220E.conf \
     vendor/motorola/marvel/proprietary/vendor/etc/libnfc-nxp-SN220P.conf:$(TARGET_COPY_OUT_VENDOR)/etc/libnfc-nxp-SN220P.conf \
     vendor/motorola/marvel/proprietary/vendor/etc/libnfc-nxp.conf:$(TARGET_COPY_OUT_VENDOR)/etc/libnfc-nxp.conf \
-    vendor/motorola/marvel/proprietary/vendor/etc/linker.config.pb:$(TARGET_COPY_OUT_VENDOR)/etc/linker.config.pb \
     vendor/motorola/marvel/proprietary/vendor/etc/lowi.conf:$(TARGET_COPY_OUT_VENDOR)/etc/lowi.conf \
     vendor/motorola/marvel/proprietary/vendor/etc/media_codecs.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs.xml \
     vendor/motorola/marvel/proprietary/vendor/etc/media_codecs_c2_audio.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_codecs_c2_audio.xml \
@@ -499,11 +506,9 @@ PRODUCT_COPY_FILES += \
     vendor/motorola/marvel/proprietary/vendor/etc/media_profiles_volcano_v3.xml:$(TARGET_COPY_OUT_VENDOR)/etc/media_profiles_volcano_v3.xml \
     vendor/motorola/marvel/proprietary/vendor/etc/mem_logger_config.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mem_logger_config.xml \
     vendor/motorola/marvel/proprietary/vendor/etc/microphone_characteristics.xml:$(TARGET_COPY_OUT_VENDOR)/etc/microphone_characteristics.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/mkshrc:$(TARGET_COPY_OUT_VENDOR)/etc/mkshrc \
     vendor/motorola/marvel/proprietary/vendor/etc/mmi_wdog.conf:$(TARGET_COPY_OUT_VENDOR)/etc/mmi_wdog.conf \
     vendor/motorola/marvel/proprietary/vendor/etc/motosxf_conf_profile:$(TARGET_COPY_OUT_VENDOR)/etc/motosxf_conf_profile \
     vendor/motorola/marvel/proprietary/vendor/etc/nfc_calibration.txt:$(TARGET_COPY_OUT_VENDOR)/etc/nfc_calibration.txt \
-    vendor/motorola/marvel/proprietary/vendor/etc/passwd:$(TARGET_COPY_OUT_VENDOR)/etc/passwd \
     vendor/motorola/marvel/proprietary/vendor/etc/powerhint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/powerhint.xml \
     vendor/motorola/marvel/proprietary/vendor/etc/public.libraries.txt:$(TARGET_COPY_OUT_VENDOR)/etc/public.libraries.txt \
     vendor/motorola/marvel/proprietary/vendor/etc/qcom_widevine_licenses.pfm:$(TARGET_COPY_OUT_VENDOR)/etc/qcom_widevine_licenses.pfm \
@@ -722,7 +727,6 @@ PRODUCT_COPY_FILES += \
     vendor/motorola/marvel/proprietary/vendor/etc/init/android.hardware.wifi-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.wifi-service.rc \
     vendor/motorola/marvel/proprietary/vendor/etc/init/android.hardware.wifi.supplicant-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.wifi.supplicant-service.rc \
     vendor/motorola/marvel/proprietary/vendor/etc/init/boringssl_self_test.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/boringssl_self_test.rc \
-    vendor/motorola/marvel/proprietary/vendor/etc/init/cas-default.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/cas-default.rc \
     vendor/motorola/marvel/proprietary/vendor/etc/init/cnd.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/cnd.rc \
     vendor/motorola/marvel/proprietary/vendor/etc/init/com.motorola.hardware.display.panel-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/com.motorola.hardware.display.panel-service.rc \
     vendor/motorola/marvel/proprietary/vendor/etc/init/com.motorola.hardware.display.touch-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/com.motorola.hardware.display.touch-service.rc \
@@ -1072,21 +1076,6 @@ PRODUCT_COPY_FILES += \
     vendor/motorola/marvel/proprietary/vendor/etc/seccomp_policy/wfdhdcphalservice.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/wfdhdcphalservice.policy \
     vendor/motorola/marvel/proprietary/vendor/etc/seccomp_policy/wfdvndservice.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/wfdvndservice.policy \
     vendor/motorola/marvel/proprietary/vendor/etc/seccomp_policy/wifidisplayhalservice.policy:$(TARGET_COPY_OUT_VENDOR)/etc/seccomp_policy/wifidisplayhalservice.policy \
-    vendor/motorola/marvel/proprietary/vendor/etc/selinux/plat_pub_versioned.cil:$(TARGET_COPY_OUT_VENDOR)/etc/selinux/plat_pub_versioned.cil \
-    vendor/motorola/marvel/proprietary/vendor/etc/selinux/plat_sepolicy_vers.txt:$(TARGET_COPY_OUT_VENDOR)/etc/selinux/plat_sepolicy_vers.txt \
-    vendor/motorola/marvel/proprietary/vendor/etc/selinux/precompiled_sepolicy:$(TARGET_COPY_OUT_VENDOR)/etc/selinux/precompiled_sepolicy \
-    vendor/motorola/marvel/proprietary/vendor/etc/selinux/precompiled_sepolicy.plat_sepolicy_and_mapping.sha256:$(TARGET_COPY_OUT_VENDOR)/etc/selinux/precompiled_sepolicy.plat_sepolicy_and_mapping.sha256 \
-    vendor/motorola/marvel/proprietary/vendor/etc/selinux/precompiled_sepolicy.product_sepolicy_and_mapping.sha256:$(TARGET_COPY_OUT_VENDOR)/etc/selinux/precompiled_sepolicy.product_sepolicy_and_mapping.sha256 \
-    vendor/motorola/marvel/proprietary/vendor/etc/selinux/precompiled_sepolicy.system_ext_sepolicy_and_mapping.sha256:$(TARGET_COPY_OUT_VENDOR)/etc/selinux/precompiled_sepolicy.system_ext_sepolicy_and_mapping.sha256 \
-    vendor/motorola/marvel/proprietary/vendor/etc/selinux/selinux_denial_metadata:$(TARGET_COPY_OUT_VENDOR)/etc/selinux/selinux_denial_metadata \
-    vendor/motorola/marvel/proprietary/vendor/etc/selinux/vendor_file_contexts:$(TARGET_COPY_OUT_VENDOR)/etc/selinux/vendor_file_contexts \
-    vendor/motorola/marvel/proprietary/vendor/etc/selinux/vendor_hwservice_contexts:$(TARGET_COPY_OUT_VENDOR)/etc/selinux/vendor_hwservice_contexts \
-    vendor/motorola/marvel/proprietary/vendor/etc/selinux/vendor_mac_permissions.xml:$(TARGET_COPY_OUT_VENDOR)/etc/selinux/vendor_mac_permissions.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/selinux/vendor_property_contexts:$(TARGET_COPY_OUT_VENDOR)/etc/selinux/vendor_property_contexts \
-    vendor/motorola/marvel/proprietary/vendor/etc/selinux/vendor_seapp_contexts:$(TARGET_COPY_OUT_VENDOR)/etc/selinux/vendor_seapp_contexts \
-    vendor/motorola/marvel/proprietary/vendor/etc/selinux/vendor_sepolicy.cil:$(TARGET_COPY_OUT_VENDOR)/etc/selinux/vendor_sepolicy.cil \
-    vendor/motorola/marvel/proprietary/vendor/etc/selinux/vendor_service_contexts:$(TARGET_COPY_OUT_VENDOR)/etc/selinux/vendor_service_contexts \
-    vendor/motorola/marvel/proprietary/vendor/etc/selinux/vndservice_contexts:$(TARGET_COPY_OUT_VENDOR)/etc/selinux/vndservice_contexts \
     vendor/motorola/marvel/proprietary/vendor/etc/sensors/als_comp_config.xml:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/als_comp_config.xml \
     vendor/motorola/marvel/proprietary/vendor/etc/sensors/als_comp_tf_boe.config:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/als_comp_tf_boe.config \
     vendor/motorola/marvel/proprietary/vendor/etc/sensors/als_comp_tf_boe_dc_on.config:$(TARGET_COPY_OUT_VENDOR)/etc/sensors/als_comp_tf_boe_dc_on.config \
@@ -1135,106 +1124,6 @@ PRODUCT_COPY_FILES += \
     vendor/motorola/marvel/proprietary/vendor/etc/ssg/ta_config.json:$(TARGET_COPY_OUT_VENDOR)/etc/ssg/ta_config.json \
     vendor/motorola/marvel/proprietary/vendor/etc/ssg/tz_whitelist.json:$(TARGET_COPY_OUT_VENDOR)/etc/ssg/tz_whitelist.json \
     vendor/motorola/marvel/proprietary/vendor/etc/tetras/portrait_repair_composite_hd.model:$(TARGET_COPY_OUT_VENDOR)/etc/tetras/portrait_repair_composite_hd.model \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/compatibility_matrix.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/compatibility_matrix.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest_volcano.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest_volcano.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/ImsRtpService-aidl.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/ImsRtpService-aidl.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/android.hardware.cas-service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.cas-service.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/android.hardware.drm-service.clearkey.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.drm-service.clearkey.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/android.hardware.drm-service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.drm-service.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/android.hardware.gnss-aidl-service-qti.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.gnss-aidl-service-qti.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/android.hardware.graphics.mapper-impl-qti-display.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.graphics.mapper-impl-qti-display.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/android.hardware.health-service.qti.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.health-service.qti.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/android.hardware.radio.config.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.radio.config.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/android.hardware.radio.data.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.radio.data.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/android.hardware.radio.messaging.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.radio.messaging.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/android.hardware.radio.modem.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.radio.modem.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/android.hardware.radio.network.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.radio.network.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/android.hardware.radio.sap.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.radio.sap.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/android.hardware.radio.sim.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.radio.sim.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/android.hardware.radio.voice.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.radio.voice.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/android.hardware.secure_element.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.secure_element.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/android.hardware.security.keymint-service-qti.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.security.keymint-service-qti.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/android.hardware.sensors-multihal.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.sensors-multihal.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/android.hardware.thermal-service.qti.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.thermal-service.qti.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/android.hardware.usb-service.qti.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.usb-service.qti.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/android.hardware.wifi-service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.wifi-service.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/android.hardware.wifi.hostapd.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.wifi.hostapd.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/android.hardware.wifi.supplicant.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/android.hardware.wifi.supplicant.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/atfwd-saidl.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/atfwd-saidl.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/bluetooth_audio.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/bluetooth_audio.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/boot-service.qti.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/boot-service.qti.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/bttpi-saidl.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/bttpi-saidl.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/c2_manifest_vendor_audio.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/c2_manifest_vendor_audio.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/com.motorola.hardware.camera.postprocess-impl.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/com.motorola.hardware.camera.postprocess-impl.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/com.motorola.hardware.display.panel-service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/com.motorola.hardware.display.panel-service.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/com.motorola.hardware.display.touch.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/com.motorola.hardware.display.touch.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/com.motorola.thermalstatus.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/com.motorola.thermalstatus.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/dataconnection-saidl.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/dataconnection-saidl.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/datafactoryservice-saidl.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/datafactoryservice-saidl.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/deviceinfo-saidl.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/deviceinfo-saidl.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/dms-service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/dms-service.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/dpm-saidl.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/dpm-saidl.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/face-default_3.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/face-default_3.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/imsdcservice-saidl.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/imsdcservice-saidl.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/manifest_IMoto_AIDL_Fingerprint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/manifest_IMoto_AIDL_Fingerprint.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/manifest_identity_credential.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/manifest_identity_credential.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/manifest_non_qmaa.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/manifest_non_qmaa.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/manifest_non_qmaa_extn.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/manifest_non_qmaa_extn.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/memtrack_qti.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/memtrack_qti.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/motorola.hardware.fdr.service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/motorola.hardware.fdr.service.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/motorola.hardware.haptic.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/motorola.hardware.haptic.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/motorola.hardware.health.service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/motorola.hardware.health.service.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/motorola.hardware.health.storage.service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/motorola.hardware.health.storage.service.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/motorola.hardware.input@1.1-service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/motorola.hardware.input@1.1-service.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/motorola.hardware.rpmb.service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/motorola.hardware.rpmb.service.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/motorola.hardware.sensorext.service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/motorola.hardware.sensorext.service.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/mwqem-saidl.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/mwqem-saidl.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/nfc-service-nxp.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/nfc-service-nxp.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/power.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/power.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/qcrilhook-saidl.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/qcrilhook-saidl.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/qesdk-manager.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/qesdk-manager.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/qms-saidl.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/qms-saidl.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/qtiradio-saidl.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/qtiradio-saidl.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/vendor.dolby.media.c2.v12@1.0-service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.dolby.media.c2.v12@1.0-service.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/vendor.motorola.hardware.sxf.service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.motorola.hardware.sxf.service.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/vendor.qti.camera.offlinecamera-impl.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.qti.camera.offlinecamera-impl.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/vendor.qti.camera.provider.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.qti.camera.provider.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/vendor.qti.diag.hal.service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.qti.diag.hal.service.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/vendor.qti.gnss-service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.qti.gnss-service.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.alarm.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.qti.hardware.alarm.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.data.connectionaidl.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.qti.hardware.data.connectionaidl.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.data.iwlandata.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.qti.hardware.data.iwlandata.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.display.allocator-service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.qti.hardware.display.allocator-service.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.display.composer-service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.qti.hardware.display.composer-service.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.display.demura-service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.qti.hardware.display.demura-service.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.embmssl.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.qti.hardware.embmssl.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.lights.service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.qti.hardware.lights.service.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.limits-service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.qti.hardware.limits-service.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.perf2.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.qti.hardware.perf2.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.power.powermodule.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.qti.hardware.power.powermodule.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.qseecom@1.0-service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.qti.hardware.qseecom@1.0-service.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.radio.am.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.qti.hardware.radio.am.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.radio.ims.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.qti.hardware.radio.ims.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.radio.lpa.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.qti.hardware.radio.lpa.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.radio.qtiradioconfig.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.qti.hardware.radio.qtiradioconfig.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.radio.uim.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.qti.hardware.radio.uim.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.radio.uim_remote_client.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.qti.hardware.radio.uim_remote_client.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.radio.uim_remote_server.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.qti.hardware.radio.uim_remote_server.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.secureprocessor.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.qti.hardware.secureprocessor.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.sensorscalibrate.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.qti.hardware.sensorscalibrate.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.servicetrackeraidl-service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.qti.hardware.servicetrackeraidl-service.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.soter-service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.qti.hardware.soter-service.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.tetheroffload.service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.qti.hardware.tetheroffload.service.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.trustedui-aidl-service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.qti.hardware.trustedui-aidl-service.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.vibrator.service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.qti.hardware.vibrator.service.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.wifidisplaysession-service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.qti.hardware.wifidisplaysession-service.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/vendor.qti.ims.factoryaidlservice.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.qti.ims.factoryaidlservice.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/vendor.qti.memory.pasrmanager-service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.qti.memory.pasrmanager-service.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/vendor.qti.qccvndhal_aidl-service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.qti.qccvndhal_aidl-service.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/vendor.qti.qspa-service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.qti.qspa-service.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/vendor.qti.qspmhal-service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.qti.qspmhal-service.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/vendor.zuialarm.hardware.alarm@1.0-service.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/vendor.zuialarm.hardware.alarm@1.0-service.xml \
-    vendor/motorola/marvel/proprietary/vendor/etc/vintf/manifest/qspa/qspa-nav.xml:$(TARGET_COPY_OUT_VENDOR)/etc/vintf/manifest/qspa/qspa-nav.xml \
     vendor/motorola/marvel/proprietary/vendor/etc/wifi/p2p_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/p2p_supplicant_overlay.conf \
     vendor/motorola/marvel/proprietary/vendor/etc/wifi/vendor_cmd.xml:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/vendor_cmd.xml \
     vendor/motorola/marvel/proprietary/vendor/etc/wifi/wfdr2_regex.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wfdr2_regex.conf \
@@ -1312,8 +1201,6 @@ PRODUCT_COPY_FILES += \
     vendor/motorola/marvel/proprietary/vendor/firmware/vpu33_4v.mbn:$(TARGET_COPY_OUT_VENDOR)/firmware/vpu33_4v.mbn \
     vendor/motorola/marvel/proprietary/vendor/firmware/vpu33_4v_unsigned.mbn:$(TARGET_COPY_OUT_VENDOR)/firmware/vpu33_4v_unsigned.mbn \
     vendor/motorola/marvel/proprietary/vendor/framework/com.motorola.camera.extensions.jar:$(TARGET_COPY_OUT_VENDOR)/framework/com.motorola.camera.extensions.jar \
-    vendor/motorola/marvel/proprietary/vendor/framework/oat/arm64/com.motorola.camera.extensions.odex:$(TARGET_COPY_OUT_VENDOR)/framework/oat/arm64/com.motorola.camera.extensions.odex \
-    vendor/motorola/marvel/proprietary/vendor/framework/oat/arm64/com.motorola.camera.extensions.vdex:$(TARGET_COPY_OUT_VENDOR)/framework/oat/arm64/com.motorola.camera.extensions.vdex \
     vendor/motorola/marvel/proprietary/vendor/gpu/kbc/sequence_manifest.bin:$(TARGET_COPY_OUT_VENDOR)/gpu/kbc/sequence_manifest.bin \
     vendor/motorola/marvel/proprietary/vendor/gpu/kbc/unified_kbcs_32.bin:$(TARGET_COPY_OUT_VENDOR)/gpu/kbc/unified_kbcs_32.bin \
     vendor/motorola/marvel/proprietary/vendor/gpu/kbc/unified_kbcs_64.bin:$(TARGET_COPY_OUT_VENDOR)/gpu/kbc/unified_kbcs_64.bin \
@@ -1786,7 +1673,6 @@ PRODUCT_COPY_FILES += \
     vendor/motorola/marvel/proprietary/vendor/lib64/libdsutils.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libdsutils.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/libeai_fixed.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libeai_fixed.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/libeai_float.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libeai_float.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/libeffects.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libeffects.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/libeffectsconfig.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libeffectsconfig.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/libembmsservice.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libembmsservice.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/libengineplugin.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libengineplugin.so \
@@ -2092,13 +1978,11 @@ PRODUCT_COPY_FILES += \
     vendor/motorola/marvel/proprietary/vendor/lib64/librcmask.so:$(TARGET_COPY_OUT_VENDOR)/lib64/librcmask.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/librecovery_updater.so:$(TARGET_COPY_OUT_VENDOR)/lib64/librecovery_updater.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/librecovery_updater_msm.so:$(TARGET_COPY_OUT_VENDOR)/lib64/librecovery_updater_msm.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/libreference-ril.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libreference-ril.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/libreffeature.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libreffeature.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/libril-db.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libril-db.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/libril-legacy.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libril-legacy.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/libril-qc-ltedirectdisc.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libril-qc-ltedirectdisc.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/libril-qc-radioconfig.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libril-qc-radioconfig.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/libril.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libril.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/librilqmimiscservices.so:$(TARGET_COPY_OUT_VENDOR)/lib64/librilqmimiscservices.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/librilutils.so:$(TARGET_COPY_OUT_VENDOR)/lib64/librilutils.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/librmnetctl.so:$(TARGET_COPY_OUT_VENDOR)/lib64/librmnetctl.so \
@@ -2715,7 +2599,6 @@ PRODUCT_COPY_FILES += \
     vendor/motorola/marvel/proprietary/vendor/lib64/hw/com.qti.chi.override.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/com.qti.chi.override.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/hw/displaypanel.default.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/displaypanel.default.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/hw/fingerprint.goodix.default.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/fingerprint.goodix.default.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/hw/gralloc.default.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/gralloc.default.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/hw/libEseUtils.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/libEseUtils.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/hw/libqtigatekeeper.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/libqtigatekeeper.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/hw/local_time.default.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/local_time.default.so \
@@ -2741,8 +2624,6 @@ PRODUCT_COPY_FILES += \
     vendor/motorola/marvel/proprietary/vendor/lib64/hw/vibrator.default.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/vibrator.default.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/hw/vulkan.adreno.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/vulkan.adreno.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/hw/vulkan.pastel.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/vulkan.pastel.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/mediacas/libclearkeycasplugin.so:$(TARGET_COPY_OUT_VENDOR)/lib64/mediacas/libclearkeycasplugin.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/mediadrm/libdrmclearkeyplugin.so:$(TARGET_COPY_OUT_VENDOR)/lib64/mediadrm/libdrmclearkeyplugin.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/rfs/dsp/libbitml_nsp_73nb_skel.so:$(TARGET_COPY_OUT_VENDOR)/lib64/rfs/dsp/libbitml_nsp_73nb_skel.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/rfs/dsp/libdspCV_skel.so:$(TARGET_COPY_OUT_VENDOR)/lib64/rfs/dsp/libdspCV_skel.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/rfs/dsp/libfastcvadsp.so:$(TARGET_COPY_OUT_VENDOR)/lib64/rfs/dsp/libfastcvadsp.so \
@@ -2752,29 +2633,18 @@ PRODUCT_COPY_FILES += \
     vendor/motorola/marvel/proprietary/vendor/lib64/soundfx/libasphere.so:$(TARGET_COPY_OUT_VENDOR)/lib64/soundfx/libasphere.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/soundfx/libaudiopreprocessing.so:$(TARGET_COPY_OUT_VENDOR)/lib64/soundfx/libaudiopreprocessing.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/soundfx/libbc360.so:$(TARGET_COPY_OUT_VENDOR)/lib64/soundfx/libbc360.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/soundfx/libbundlewrapper.so:$(TARGET_COPY_OUT_VENDOR)/lib64/soundfx/libbundlewrapper.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/soundfx/libdlbvol.so:$(TARGET_COPY_OUT_VENDOR)/lib64/soundfx/libdlbvol.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/soundfx/libdownmix.so:$(TARGET_COPY_OUT_VENDOR)/lib64/soundfx/libdownmix.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/soundfx/libdynproc.so:$(TARGET_COPY_OUT_VENDOR)/lib64/soundfx/libdynproc.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/soundfx/libeffectproxy.so:$(TARGET_COPY_OUT_VENDOR)/lib64/soundfx/libeffectproxy.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/soundfx/libhapticgenerator.so:$(TARGET_COPY_OUT_VENDOR)/lib64/soundfx/libhapticgenerator.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/soundfx/libldnhncr.so:$(TARGET_COPY_OUT_VENDOR)/lib64/soundfx/libldnhncr.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/soundfx/libqcompostprocbundle.so:$(TARGET_COPY_OUT_VENDOR)/lib64/soundfx/libqcompostprocbundle.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/soundfx/libqcomvisualizer.so:$(TARGET_COPY_OUT_VENDOR)/lib64/soundfx/libqcomvisualizer.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/soundfx/libqcomvoiceprocessing.so:$(TARGET_COPY_OUT_VENDOR)/lib64/soundfx/libqcomvoiceprocessing.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/soundfx/libquasar.so:$(TARGET_COPY_OUT_VENDOR)/lib64/soundfx/libquasar.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/soundfx/libreverbwrapper.so:$(TARGET_COPY_OUT_VENDOR)/lib64/soundfx/libreverbwrapper.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/soundfx/libshoebox.so:$(TARGET_COPY_OUT_VENDOR)/lib64/soundfx/libshoebox.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/soundfx/libspeakerbundle.so:$(TARGET_COPY_OUT_VENDOR)/lib64/soundfx/libspeakerbundle.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/soundfx/libswdap.so:$(TARGET_COPY_OUT_VENDOR)/lib64/soundfx/libswdap.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/soundfx/libswgamedap.so:$(TARGET_COPY_OUT_VENDOR)/lib64/soundfx/libswgamedap.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/soundfx/libswspatializer.so:$(TARGET_COPY_OUT_VENDOR)/lib64/soundfx/libswspatializer.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/soundfx/libvisualizer.so:$(TARGET_COPY_OUT_VENDOR)/lib64/soundfx/libvisualizer.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/soundfx/libvolumelistener.so:$(TARGET_COPY_OUT_VENDOR)/lib64/soundfx/libvolumelistener.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/vndk/libtinyalsa.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vndk/libtinyalsa.so \
-    vendor/motorola/marvel/proprietary/odm/etc/build.prop:$(TARGET_COPY_OUT_ODM)/etc/build.prop \
-    vendor/motorola/marvel/proprietary/odm/etc/group:$(TARGET_COPY_OUT_ODM)/etc/group \
-    vendor/motorola/marvel/proprietary/odm/etc/passwd:$(TARGET_COPY_OUT_ODM)/etc/passwd \
     vendor/motorola/marvel/proprietary/odm/etc/ueventd.rc:$(TARGET_COPY_OUT_ODM)/etc/ueventd.rc \
     vendor/motorola/marvel/proprietary/odm/etc/permissions/sku_bnes/android.hardware.nfc.ese.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/sku_bnes/android.hardware.nfc.ese.xml \
     vendor/motorola/marvel/proprietary/odm/etc/permissions/sku_bnes/android.hardware.se.omapi.ese.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/sku_bnes/android.hardware.se.omapi.ese.xml \
@@ -2784,18 +2654,6 @@ PRODUCT_COPY_FILES += \
     vendor/motorola/marvel/proprietary/odm/etc/permissions/sku_dnes/android.hardware.se.omapi.ese.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/sku_dnes/android.hardware.se.omapi.ese.xml \
     vendor/motorola/marvel/proprietary/odm/etc/permissions/sku_dnes/android.hardware.strongbox_keystore.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/sku_dnes/android.hardware.strongbox_keystore.xml \
     vendor/motorola/marvel/proprietary/odm/etc/permissions/sku_dnes/com.android.se.xml:$(TARGET_COPY_OUT_ODM)/etc/permissions/sku_dnes/com.android.se.xml \
-    vendor/motorola/marvel/proprietary/odm/etc/vintf/manifest_bn.xml:$(TARGET_COPY_OUT_ODM)/etc/vintf/manifest_bn.xml \
-    vendor/motorola/marvel/proprietary/odm/etc/vintf/manifest_bnes.xml:$(TARGET_COPY_OUT_ODM)/etc/vintf/manifest_bnes.xml \
-    vendor/motorola/marvel/proprietary/odm/etc/vintf/manifest_dn.xml:$(TARGET_COPY_OUT_ODM)/etc/vintf/manifest_dn.xml \
-    vendor/motorola/marvel/proprietary/odm/etc/vintf/manifest_dnes.xml:$(TARGET_COPY_OUT_ODM)/etc/vintf/manifest_dnes.xml \
-    vendor/motorola/marvel/proprietary/vendor/overlay/MotoFrameworkResOverlayHWDualSim.apk:$(TARGET_COPY_OUT_VENDOR)/overlay/MotoFrameworkResOverlayHWDualSim.apk \
-    vendor/motorola/marvel/proprietary/vendor/overlay/MotoFrameworkResOverlayVendorCommon.apk:$(TARGET_COPY_OUT_VENDOR)/overlay/MotoFrameworkResOverlayVendorCommon.apk \
-    vendor/motorola/marvel/proprietary/vendor/overlay/MotoFrameworkResOverlayWFD.apk:$(TARGET_COPY_OUT_VENDOR)/overlay/MotoFrameworkResOverlayWFD.apk \
-    vendor/motorola/marvel/proprietary/vendor/overlay/SecureElementResTarget_Vendor.apk:$(TARGET_COPY_OUT_VENDOR)/overlay/SecureElementResTarget_Vendor.apk \
-    vendor/motorola/marvel/proprietary/vendor/overlay/SystemUI__auto_generated_rro_vendor.apk:$(TARGET_COPY_OUT_VENDOR)/overlay/SystemUI__auto_generated_rro_vendor.apk \
-    vendor/motorola/marvel/proprietary/vendor/overlay/WifiRes6GhzEnable.apk:$(TARGET_COPY_OUT_VENDOR)/overlay/WifiRes6GhzEnable.apk \
-    vendor/motorola/marvel/proprietary/vendor/overlay/WifiResSoftap80211axEnable.apk:$(TARGET_COPY_OUT_VENDOR)/overlay/WifiResSoftap80211axEnable.apk \
-    vendor/motorola/marvel/proprietary/vendor/overlay/framework-res__auto_generated_rro_vendor.apk:$(TARGET_COPY_OUT_VENDOR)/overlay/framework-res__auto_generated_rro_vendor.apk \
     vendor/motorola/marvel/proprietary/vendor/usr/keylayout/ReadyForAirRemote_Consumer_Control.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/ReadyForAirRemote_Consumer_Control.kl \
     vendor/motorola/marvel/proprietary/vendor/usr/keylayout/ReadyForAirRemote_Keyboard.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/ReadyForAirRemote_Keyboard.kl \
     vendor/motorola/marvel/proprietary/vendor/usr/keylayout/fts_ts.kl:$(TARGET_COPY_OUT_VENDOR)/usr/keylayout/fts_ts.kl \
