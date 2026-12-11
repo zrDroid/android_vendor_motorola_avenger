@@ -48,6 +48,13 @@ The build consumes the separately verified Phase 3A kernel and DLKM inputs.
   vendor prebuilt modules override only those installation selections. They
   do not change proprietary library bytes or claim Soong-side link
   equivalence for arbitrary source consumers.
+  The AOSP prebuilt ELF verifier only sees declared current-build module
+  paths; it cannot bind raw OEM copy-rule dependencies or the VNDK 34 runtime
+  namespace. Only this set of 14 opaque OEM install replacements skips that
+  module verifier. Retained blobs were checked for AArch64 class, SONAME and
+  direct DT_NEEDED filename providers: OEM vendor paths, the pinned VNDK 34
+  ARM64 core/SP snapshot, and LLNDK runtime exports. This is not a check of
+  resolved symbols or of generated linker namespaces.
 
 ## Verification and limits
 

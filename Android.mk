@@ -275,6 +275,8 @@ LOCAL_MODULE_PATH := $(TARGET_OUT_VENDOR)/$(patsubst %/,%,$(dir $(1)))
 LOCAL_INSTALLED_MODULE_STEM := $(notdir $(1))
 LOCAL_SRC_FILES := proprietary/vendor/$(1)
 LOCAL_STRIP_MODULE := false
+# Dependencies come from OEM files and the pinned VNDK 34 runtime.
+LOCAL_CHECK_ELF_FILES := false
 include $(BUILD_PREBUILT)
 endef
 
