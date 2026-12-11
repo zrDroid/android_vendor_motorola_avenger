@@ -1,4 +1,20 @@
-soong_namespace {
+// These preferred prebuilts intentionally share the source modules' global
+// Soong namespace; a local namespace/Make-only override would leave duplicate
+// install rules active even for unselected source modules.
+cc_defaults {
+    name: "marvel_reteu_prebuilt_defaults",
+    enabled: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: true,
+        default: false,
+    }),
+    vendor: true,
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    // Not all dependencies are build modules (raw RETEU OEM and VNDK 34).
+    // Only the explicit, verified OEM replacements inherit this waiver.
+    check_elf_files: false,
 }
 
 install_symlink {
@@ -788,4 +804,369 @@ prebuilt_apex {
     vendor: true,
     src: "proprietary/vendor/apex/com.google.android.widevine.nonupdatable.apex",
     filename: "com.google.android.widevine.nonupdatable.apex",
+}
+
+cc_prebuilt_binary {
+    name: "toolbox_vendor",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    stem: "toolbox",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/bin/toolbox"],
+        default: [],
+    }),
+    symlinks: [
+        "getevent",
+        "getfattr",
+        "getprop",
+        "modprobe",
+        "sendevent2",
+        "setfattr",
+        "setprop",
+        "start",
+        "stop",
+    ],
+}
+
+cc_prebuilt_binary {
+    name: "toybox_vendor",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    stem: "toybox_vendor",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/bin/toybox_vendor"],
+        default: [],
+    }),
+    symlinks: [
+        "[",
+        "acpi",
+        "base64",
+        "basename",
+        "blockdev",
+        "brctl",
+        "cal",
+        "cat",
+        "chattr",
+        "chcon",
+        "chgrp",
+        "chmod",
+        "chown",
+        "chroot",
+        "chrt",
+        "cksum",
+        "clear",
+        "cmp",
+        "comm",
+        "cp",
+        "cpio",
+        "cut",
+        "date",
+        "dd",
+        "devmem",
+        "df",
+        "diff",
+        "dirname",
+        "dmesg",
+        "dos2unix",
+        "du",
+        "echo",
+        "egrep",
+        "env",
+        "expand",
+        "expr",
+        "fallocate",
+        "false",
+        "fgrep",
+        "file",
+        "find",
+        "flock",
+        "fmt",
+        "free",
+        "fsync",
+        "getconf",
+        "getenforce",
+        "grep",
+        "groups",
+        "gunzip",
+        "gzip",
+        "head",
+        "hostname",
+        "hwclock",
+        "i2cdetect",
+        "i2cdump",
+        "i2cget",
+        "i2cset",
+        "iconv",
+        "id",
+        "ifconfig",
+        "inotifyd",
+        "insmod",
+        "install",
+        "ionice",
+        "iorenice",
+        "kill",
+        "killall",
+        "ln",
+        "load_policy",
+        "log",
+        "logger",
+        "logname",
+        "losetup",
+        "ls",
+        "lsattr",
+        "lsmod",
+        "lsof",
+        "lspci",
+        "lsusb",
+        "md5sum",
+        "microcom",
+        "mkdir",
+        "mkfifo",
+        "mknod",
+        "mkswap",
+        "mktemp",
+        "modinfo",
+        "more",
+        "mount",
+        "mountpoint",
+        "mv",
+        "nc",
+        "netcat",
+        "netstat",
+        "nice",
+        "nl",
+        "nohup",
+        "nproc",
+        "nsenter",
+        "od",
+        "paste",
+        "patch",
+        "pgrep",
+        "pidof",
+        "pkill",
+        "pmap",
+        "printenv",
+        "printf",
+        "ps",
+        "pwd",
+        "readelf",
+        "readlink",
+        "realpath",
+        "renice",
+        "restorecon",
+        "rm",
+        "rmdir",
+        "rmmod",
+        "rtcwake",
+        "runcon",
+        "sed",
+        "sendevent",
+        "seq",
+        "setenforce",
+        "setsid",
+        "sha1sum",
+        "sha224sum",
+        "sha256sum",
+        "sha384sum",
+        "sha512sum",
+        "sleep",
+        "sort",
+        "split",
+        "stat",
+        "strings",
+        "stty",
+        "swapoff",
+        "swapon",
+        "sync",
+        "sysctl",
+        "tac",
+        "tail",
+        "tar",
+        "taskset",
+        "tee",
+        "time",
+        "timeout",
+        "top",
+        "touch",
+        "tr",
+        "true",
+        "truncate",
+        "tty",
+        "uclampset",
+        "ulimit",
+        "umount",
+        "uname",
+        "uniq",
+        "unix2dos",
+        "unlink",
+        "unshare",
+        "uptime",
+        "usleep",
+        "uudecode",
+        "uuencode",
+        "uuidgen",
+        "vi",
+        "vmstat",
+        "watch",
+        "wc",
+        "which",
+        "whoami",
+        "xargs",
+        "xxd",
+        "yes",
+        "zcat",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "gralloc.default",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "hw",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/hw/gralloc.default.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "libeffects",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    header_libs: ["libeffects_headers"],
+    export_header_lib_headers: ["libeffects_headers"],
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/libeffects.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "libreference-ril",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/libreference-ril.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "libril",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/libril.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "libclearkeycasplugin",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "mediacas",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/mediacas/libclearkeycasplugin.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "libdrmclearkeyplugin",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "mediadrm",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/mediadrm/libdrmclearkeyplugin.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "libbundlewrapper",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "soundfx",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/soundfx/libbundlewrapper.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "libdownmix",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "soundfx",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/soundfx/libdownmix.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "libdynproc",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "soundfx",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/soundfx/libdynproc.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "libeffectproxy",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "soundfx",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/soundfx/libeffectproxy.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "libhapticgenerator",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "soundfx",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/soundfx/libhapticgenerator.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "libldnhncr",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "soundfx",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/soundfx/libldnhncr.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "libreverbwrapper",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "soundfx",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/soundfx/libreverbwrapper.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "libvisualizer",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "soundfx",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/soundfx/libvisualizer.so"],
+        default: [],
+    }),
 }

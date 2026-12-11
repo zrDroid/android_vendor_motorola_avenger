@@ -2,18 +2,18 @@
 # Source: verified /vendor and /odm payload from vendor_a_stock.img.
 # Do not add comments inside PRODUCT_COPY_FILES.
 
-PRODUCT_SOONG_NAMESPACES += vendor/motorola/marvel
+$(call soong_config_set_bool,marvel,use_reteu_prebuilts,true)
 
 # RETEU APKs, APEX and VINTF fragments have their own package rules.
 PRODUCT_PACKAGES += \
     marvel_reteu_vintf_fragments \
     marvel_reteu_qspa_vintf \
     marvel_widevine_apex \
-    marvel_reteu_apk_CACertService \
-    marvel_reteu_apk_CneApp \
-    marvel_reteu_apk_IWlanService \
-    marvel_reteu_apk_TimeService \
-    marvel_reteu_apk_TxPwrAdmin \
+    CACertService \
+    CneApp \
+    IWlanService \
+    TimeService \
+    TxPwrAdmin \
     marvel_reteu_apk_MotoFrameworkResOverlayHWDualSim \
     marvel_reteu_apk_MotoFrameworkResOverlayVendorCommon \
     marvel_reteu_apk_MotoFrameworkResOverlayWFD \
@@ -22,25 +22,25 @@ PRODUCT_PACKAGES += \
     marvel_reteu_apk_WifiRes6GhzEnable \
     marvel_reteu_apk_WifiResSoftap80211axEnable \
     marvel_reteu_apk_framework-res__auto_generated_rro_vendor \
-    marvel_reteu_gralloc.default \
-    marvel_reteu_libeffects \
-    marvel_reteu_libreference-ril \
-    marvel_reteu_libril \
-    marvel_reteu_libclearkeycasplugin \
-    marvel_reteu_libdrmclearkeyplugin \
-    marvel_reteu_libbundlewrapper \
-    marvel_reteu_libdownmix \
-    marvel_reteu_libdynproc \
-    marvel_reteu_libeffectproxy \
-    marvel_reteu_libhapticgenerator \
-    marvel_reteu_libldnhncr \
-    marvel_reteu_libreverbwrapper \
-    marvel_reteu_libvisualizer
+    gralloc.default \
+    libeffects \
+    libreference-ril \
+    libril \
+    libclearkeycasplugin \
+    libdrmclearkeyplugin \
+    libbundlewrapper \
+    libdownmix \
+    libdynproc \
+    libeffectproxy \
+    libhapticgenerator \
+    libldnhncr \
+    libreverbwrapper \
+    libvisualizer
 
 PRODUCT_PACKAGES += \
     marvel_vendor_motobox \
-    marvel_vendor_toolbox \
-    marvel_vendor_toybox_vendor
+    toolbox_vendor \
+    toybox_vendor
 
 PRODUCT_PACKAGES += \
     marvel_vendor_symlink_00 \

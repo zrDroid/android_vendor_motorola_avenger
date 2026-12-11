@@ -45,15 +45,16 @@ The build consumes the separately verified Phase 3A kernel and DLKM inputs.
   alias layout (including Motorola-specific toolbox applets).
 - Selected inherited AOSP library names have the same normal-mode paths as
   the OEM effects, RIL, legacy gralloc and ClearKey plugins. Path-preserving
-  vendor prebuilt modules override only those installation selections. They
-  do not change proprietary library bytes or claim Soong-side link
-  equivalence for arbitrary source consumers.
+  preferred Soong vendor prebuilts select these stock ARM64 variants
+  instead of also emitting the source install rules. They activate only
+  when this product inherits the RETEU vendor configuration. They do not
+  change proprietary bytes or claim compatibility for arbitrary consumers.
   The AOSP prebuilt ELF verifier only sees declared current-build module
   paths; it cannot bind raw OEM copy-rule dependencies or the VNDK 34 runtime
-  namespace. Only this set of 14 opaque OEM install replacements skips that
-  module verifier. Retained blobs were checked for AArch64 class, SONAME and
-  direct DT_NEEDED filename providers: OEM vendor paths, the pinned VNDK 34
-  ARM64 core/SP snapshot, and LLNDK runtime exports. This is not a check of
+  namespace. Only the 14 OEM library selections and the two RETEU multicall
+  binaries skip that module verifier. Retained blobs were checked for AArch64
+  class, library SONAME and direct DT_NEEDED filename providers: OEM vendor
+  paths, the pinned VNDK 34 ARM64 core/SP snapshot, and LLNDK runtime exports. This is not a check of
   resolved symbols or of generated linker namespaces.
 
 ## Verification and limits
