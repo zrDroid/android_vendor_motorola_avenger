@@ -1,12 +1,16 @@
+// Do not generate any of these install rules outside the RETEU product.
+// Unselected modules can still emit conflicting install actions in a shared tree.
+marvel_reteu_enabled = select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+    true: true,
+    default: false,
+})
+
 // These preferred prebuilts intentionally share the source modules' global
 // Soong namespace; a local namespace/Make-only override would leave duplicate
 // install rules active even for unselected source modules.
 cc_defaults {
     name: "marvel_reteu_prebuilt_defaults",
-    enabled: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
-        true: true,
-        default: false,
-    }),
+    enabled: marvel_reteu_enabled,
     vendor: true,
     compile_multilib: "64",
     strip: {
@@ -19,6 +23,7 @@ cc_defaults {
 
 install_symlink {
     name: "marvel_vendor_symlink_00",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "app/CneApp/lib/arm64/libvndfwk_detect_jni.qti_vendor.so",
     symlink_target: "/vendor/lib64/libvndfwk_detect_jni.qti_vendor.so",
@@ -26,6 +31,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_01",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "firmware/wlan/qca_cld/wcn6450/WCNSS_evt_cfg.ini",
     symlink_target: "/vendor/etc/wifi/wcn6450/WCNSS_evt_cfg.ini",
@@ -33,6 +39,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_02",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "firmware/wlan/qca_cld/wcn6450/WCNSS_prc_cfg.ini",
     symlink_target: "/vendor/etc/wifi/wcn6450/WCNSS_prc_cfg.ini",
@@ -40,6 +47,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_03",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "firmware/wlan/qca_cld/wcn6450/WCNSS_qcom_cfg.ini",
     symlink_target: "/vendor/etc/wifi/wcn6450/WCNSS_qcom_cfg.ini",
@@ -47,6 +55,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_04",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "firmware/wlan/qca_cld/wcn6450/wlan_mac.bin",
     symlink_target: "/mnt/vendor/persist/wcn6450/wlan_mac.bin",
@@ -54,6 +63,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_05",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "firmware/wlanmdsp.otaupdate",
     symlink_target: "/data/vendor/firmware/wlanmdsp.mbn",
@@ -61,6 +71,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_07",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "lib64/libEGL_adreno.so",
     symlink_target: "egl/libEGL_adreno.so",
@@ -68,6 +79,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_08",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "lib64/libGLESv2_adreno.so",
     symlink_target: "egl/libGLESv2_adreno.so",
@@ -75,6 +87,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_09",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "lib64/libq3dtools_adreno.so",
     symlink_target: "egl/libq3dtools_adreno.so",
@@ -82,6 +95,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_10",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/apq/gnss/hlos",
     symlink_target: "/mnt/vendor/persist/hlos_rfs/shared",
@@ -89,6 +103,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_11",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/apq/gnss/ramdumps",
     symlink_target: "/data/vendor/tombstones/rfs/modem",
@@ -96,6 +111,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_12",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/apq/gnss/readonly/firmware",
     symlink_target: "/vendor/firmware_mnt",
@@ -103,6 +119,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_13",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/apq/gnss/readonly/vendor/firmware",
     symlink_target: "/vendor/firmware",
@@ -110,6 +127,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_14",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/apq/gnss/readwrite",
     symlink_target: "/mnt/vendor/persist/rfs/apq/gnss",
@@ -117,6 +135,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_15",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/apq/gnss/shared",
     symlink_target: "/mnt/vendor/persist/rfs/shared",
@@ -124,6 +143,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_16",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/mdm/adsp/hlos",
     symlink_target: "/mnt/vendor/persist/hlos_rfs/shared",
@@ -131,6 +151,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_17",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/mdm/adsp/ramdumps",
     symlink_target: "/data/vendor/tombstones/rfs/lpass",
@@ -138,6 +159,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_18",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/mdm/adsp/readonly/firmware",
     symlink_target: "/vendor/firmware_mnt",
@@ -145,6 +167,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_19",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/mdm/adsp/readonly/vendor/firmware",
     symlink_target: "/vendor/firmware",
@@ -152,6 +175,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_20",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/mdm/adsp/readwrite",
     symlink_target: "/mnt/vendor/persist/rfs/mdm/adsp",
@@ -159,6 +183,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_21",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/mdm/adsp/shared",
     symlink_target: "/mnt/vendor/persist/rfs/shared",
@@ -166,6 +191,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_22",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/mdm/cdsp/hlos",
     symlink_target: "/mnt/vendor/persist/hlos_rfs/shared",
@@ -173,6 +199,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_23",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/mdm/cdsp/ramdumps",
     symlink_target: "/data/vendor/tombstones/rfs/cdsp",
@@ -180,6 +207,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_24",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/mdm/cdsp/readonly/firmware",
     symlink_target: "/vendor/firmware_mnt",
@@ -187,6 +215,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_25",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/mdm/cdsp/readonly/vendor/firmware",
     symlink_target: "/vendor/firmware",
@@ -194,6 +223,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_26",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/mdm/cdsp/readwrite",
     symlink_target: "/mnt/vendor/persist/rfs/mdm/cdsp",
@@ -201,6 +231,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_27",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/mdm/cdsp/shared",
     symlink_target: "/mnt/vendor/persist/rfs/shared",
@@ -208,6 +239,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_28",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/mdm/mpss/hlos",
     symlink_target: "/mnt/vendor/persist/hlos_rfs/shared",
@@ -215,6 +247,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_29",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/mdm/mpss/ramdumps",
     symlink_target: "/data/vendor/tombstones/rfs/modem",
@@ -222,6 +255,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_30",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/mdm/mpss/readonly/firmware",
     symlink_target: "/vendor/firmware_mnt",
@@ -229,6 +263,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_31",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/mdm/mpss/readonly/vendor/firmware",
     symlink_target: "/vendor/firmware",
@@ -236,6 +271,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_32",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/mdm/mpss/readwrite",
     symlink_target: "/mnt/vendor/persist/rfs/mdm/mpss",
@@ -243,6 +279,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_33",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/mdm/mpss/shared",
     symlink_target: "/mnt/vendor/persist/rfs/shared",
@@ -250,6 +287,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_34",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/mdm/slpi/hlos",
     symlink_target: "/mnt/vendor/persist/hlos_rfs/shared",
@@ -257,6 +295,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_35",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/mdm/slpi/ramdumps",
     symlink_target: "/data/vendor/tombstones/rfs/slpi",
@@ -264,6 +303,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_36",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/mdm/slpi/readonly/firmware",
     symlink_target: "/vendor/firmware_mnt",
@@ -271,6 +311,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_37",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/mdm/slpi/readonly/vendor/firmware",
     symlink_target: "/vendor/firmware",
@@ -278,6 +319,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_38",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/mdm/slpi/readwrite",
     symlink_target: "/mnt/vendor/persist/rfs/mdm/slpi",
@@ -285,6 +327,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_39",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/mdm/slpi/shared",
     symlink_target: "/mnt/vendor/persist/rfs/shared",
@@ -292,6 +335,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_40",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/mdm/tn/hlos",
     symlink_target: "/mnt/vendor/persist/hlos_rfs/shared",
@@ -299,6 +343,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_41",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/mdm/tn/ramdumps",
     symlink_target: "/data/vendor/tombstones/rfs/tn",
@@ -306,6 +351,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_42",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/mdm/tn/readonly/firmware",
     symlink_target: "/vendor/firmware_mnt",
@@ -313,6 +359,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_43",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/mdm/tn/readonly/vendor/firmware",
     symlink_target: "/vendor/firmware",
@@ -320,6 +367,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_44",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/mdm/tn/readwrite",
     symlink_target: "/mnt/vendor/persist/rfs/mdm/tn",
@@ -327,6 +375,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_45",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/mdm/tn/shared",
     symlink_target: "/mnt/vendor/persist/rfs/shared",
@@ -334,6 +383,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_46",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/mdm/wpss/hlos",
     symlink_target: "/mnt/vendor/persist/hlos_rfs/shared",
@@ -341,6 +391,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_47",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/mdm/wpss/ramdumps",
     symlink_target: "/data/vendor/tombstones/rfs/wpss",
@@ -348,6 +399,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_48",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/mdm/wpss/readonly/firmware",
     symlink_target: "/vendor/firmware_mnt",
@@ -355,6 +407,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_49",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/mdm/wpss/readonly/vendor/firmware",
     symlink_target: "/vendor/firmware",
@@ -362,6 +415,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_50",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/mdm/wpss/readwrite",
     symlink_target: "/mnt/vendor/persist/rfs/mdm/wpss",
@@ -369,6 +423,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_51",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/mdm/wpss/shared",
     symlink_target: "/mnt/vendor/persist/rfs/shared",
@@ -376,6 +431,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_52",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/msm/adsp/hlos",
     symlink_target: "/mnt/vendor/persist/hlos_rfs/shared",
@@ -383,6 +439,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_53",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/msm/adsp/ramdumps",
     symlink_target: "/data/vendor/tombstones/rfs/lpass",
@@ -390,6 +447,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_54",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/msm/adsp/readonly/firmware",
     symlink_target: "/vendor/firmware_mnt",
@@ -397,6 +455,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_55",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/msm/adsp/readonly/vendor/firmware",
     symlink_target: "/vendor/firmware",
@@ -404,6 +463,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_56",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/msm/adsp/readwrite",
     symlink_target: "/mnt/vendor/persist/rfs/msm/adsp",
@@ -411,6 +471,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_57",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/msm/adsp/shared",
     symlink_target: "/mnt/vendor/persist/rfs/shared",
@@ -418,6 +479,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_58",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/msm/cdsp/hlos",
     symlink_target: "/mnt/vendor/persist/hlos_rfs/shared",
@@ -425,6 +487,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_59",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/msm/cdsp/ramdumps",
     symlink_target: "/data/vendor/tombstones/rfs/cdsp",
@@ -432,6 +495,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_60",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/msm/cdsp/readonly/firmware",
     symlink_target: "/vendor/firmware_mnt",
@@ -439,6 +503,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_61",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/msm/cdsp/readonly/vendor/firmware",
     symlink_target: "/vendor/firmware",
@@ -446,6 +511,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_62",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/msm/cdsp/readwrite",
     symlink_target: "/mnt/vendor/persist/rfs/msm/cdsp",
@@ -453,6 +519,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_63",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/msm/cdsp/shared",
     symlink_target: "/mnt/vendor/persist/rfs/shared",
@@ -460,6 +527,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_64",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/msm/mpss/hlos",
     symlink_target: "/mnt/vendor/persist/hlos_rfs/shared",
@@ -467,6 +535,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_65",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/msm/mpss/ramdumps",
     symlink_target: "/data/vendor/tombstones/rfs/modem",
@@ -474,6 +543,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_66",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/msm/mpss/readonly/firmware",
     symlink_target: "/vendor/firmware_mnt",
@@ -481,6 +551,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_67",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/msm/mpss/readonly/fsg",
     symlink_target: "/fsg",
@@ -488,6 +559,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_68",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/msm/mpss/readonly/vendor/firmware",
     symlink_target: "/vendor/firmware",
@@ -495,6 +567,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_69",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/msm/mpss/readonly/vendor/fsg",
     symlink_target: "/vendor/fsg",
@@ -502,6 +575,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_70",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/msm/mpss/readwrite",
     symlink_target: "/mnt/vendor/persist/rfs/msm/mpss",
@@ -509,6 +583,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_71",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/msm/mpss/shared",
     symlink_target: "/mnt/vendor/persist/rfs/shared",
@@ -516,6 +591,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_72",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/msm/slpi/hlos",
     symlink_target: "/mnt/vendor/persist/hlos_rfs/shared",
@@ -523,6 +599,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_73",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/msm/slpi/ramdumps",
     symlink_target: "/data/vendor/tombstones/rfs/slpi",
@@ -530,6 +607,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_74",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/msm/slpi/readonly/firmware",
     symlink_target: "/vendor/firmware_mnt",
@@ -537,6 +615,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_75",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/msm/slpi/readonly/vendor/firmware",
     symlink_target: "/vendor/firmware",
@@ -544,6 +623,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_76",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/msm/slpi/readwrite",
     symlink_target: "/mnt/vendor/persist/rfs/msm/slpi",
@@ -551,6 +631,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_77",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/msm/slpi/shared",
     symlink_target: "/mnt/vendor/persist/rfs/shared",
@@ -558,6 +639,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_78",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/msm/wpss/hlos",
     symlink_target: "/mnt/vendor/persist/hlos_rfs/shared",
@@ -565,6 +647,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_79",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/msm/wpss/ramdumps",
     symlink_target: "/data/vendor/tombstones/rfs/wpss",
@@ -572,6 +655,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_80",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/msm/wpss/readonly/firmware",
     symlink_target: "/vendor/firmware_mnt",
@@ -579,6 +663,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_81",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/msm/wpss/readonly/vendor/firmware",
     symlink_target: "/vendor/firmware",
@@ -586,6 +671,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_82",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/msm/wpss/readwrite",
     symlink_target: "/mnt/vendor/persist/rfs/msm/wpss",
@@ -593,6 +679,7 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_83",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     installed_location: "rfs/msm/wpss/shared",
     symlink_target: "/mnt/vendor/persist/rfs/shared",
@@ -603,6 +690,7 @@ install_symlink {
 // SKU manifests are assembled by Make from the device BoardConfig.
 prebuilt_etc {
     name: "marvel_reteu_vintf_fragments",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     relative_install_path: "vintf/manifest",
     srcs: [
@@ -709,6 +797,7 @@ prebuilt_etc {
 // libvintf top-level fragment.
 prebuilt_etc {
     name: "marvel_reteu_qspa_vintf",
+    enabled: marvel_reteu_enabled,
     vendor: true,
     relative_install_path: "vintf/manifest/qspa",
     src: "proprietary/vendor/etc/vintf/manifest/qspa/qspa-nav.xml",
@@ -717,6 +806,7 @@ prebuilt_etc {
 
 prebuilt_apex {
     name: "marvel_widevine_apex",
+    enabled: marvel_reteu_enabled,
     apex_name: "com.google.android.widevine",
     vendor: true,
     src: "proprietary/vendor/apex/com.google.android.widevine.nonupdatable.apex",
