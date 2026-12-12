@@ -1,9 +1,24 @@
-soong_namespace {
+// These preferred prebuilts intentionally share the source modules' global
+// Soong namespace; a local namespace/Make-only override would leave duplicate
+// install rules active even for unselected source modules.
+cc_defaults {
+    name: "marvel_reteu_prebuilt_defaults",
+    enabled: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: true,
+        default: false,
+    }),
+    vendor: true,
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    // Not all dependencies are build modules (raw RETEU OEM and VNDK 34).
+    // Only the explicit, verified OEM replacements inherit this waiver.
+    check_elf_files: false,
 }
 
 install_symlink {
     name: "marvel_vendor_symlink_00",
-    installable: true,
     vendor: true,
     installed_location: "app/CneApp/lib/arm64/libvndfwk_detect_jni.qti_vendor.so",
     symlink_target: "/vendor/lib64/libvndfwk_detect_jni.qti_vendor.so",
@@ -11,7 +26,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_01",
-    installable: true,
     vendor: true,
     installed_location: "firmware/wlan/qca_cld/wcn6450/WCNSS_evt_cfg.ini",
     symlink_target: "/vendor/etc/wifi/wcn6450/WCNSS_evt_cfg.ini",
@@ -19,7 +33,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_02",
-    installable: true,
     vendor: true,
     installed_location: "firmware/wlan/qca_cld/wcn6450/WCNSS_prc_cfg.ini",
     symlink_target: "/vendor/etc/wifi/wcn6450/WCNSS_prc_cfg.ini",
@@ -27,7 +40,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_03",
-    installable: true,
     vendor: true,
     installed_location: "firmware/wlan/qca_cld/wcn6450/WCNSS_qcom_cfg.ini",
     symlink_target: "/vendor/etc/wifi/wcn6450/WCNSS_qcom_cfg.ini",
@@ -35,7 +47,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_04",
-    installable: true,
     vendor: true,
     installed_location: "firmware/wlan/qca_cld/wcn6450/wlan_mac.bin",
     symlink_target: "/mnt/vendor/persist/wcn6450/wlan_mac.bin",
@@ -43,23 +54,13 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_05",
-    installable: true,
     vendor: true,
     installed_location: "firmware/wlanmdsp.otaupdate",
     symlink_target: "/data/vendor/firmware/wlanmdsp.mbn",
 }
 
 install_symlink {
-    name: "marvel_vendor_symlink_06",
-    installable: true,
-    vendor: true,
-    installed_location: "lib/modules",
-    symlink_target: "/vendor_dlkm/lib/modules",
-}
-
-install_symlink {
     name: "marvel_vendor_symlink_07",
-    installable: true,
     vendor: true,
     installed_location: "lib64/libEGL_adreno.so",
     symlink_target: "egl/libEGL_adreno.so",
@@ -67,7 +68,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_08",
-    installable: true,
     vendor: true,
     installed_location: "lib64/libGLESv2_adreno.so",
     symlink_target: "egl/libGLESv2_adreno.so",
@@ -75,7 +75,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_09",
-    installable: true,
     vendor: true,
     installed_location: "lib64/libq3dtools_adreno.so",
     symlink_target: "egl/libq3dtools_adreno.so",
@@ -83,7 +82,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_10",
-    installable: true,
     vendor: true,
     installed_location: "rfs/apq/gnss/hlos",
     symlink_target: "/mnt/vendor/persist/hlos_rfs/shared",
@@ -91,7 +89,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_11",
-    installable: true,
     vendor: true,
     installed_location: "rfs/apq/gnss/ramdumps",
     symlink_target: "/data/vendor/tombstones/rfs/modem",
@@ -99,7 +96,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_12",
-    installable: true,
     vendor: true,
     installed_location: "rfs/apq/gnss/readonly/firmware",
     symlink_target: "/vendor/firmware_mnt",
@@ -107,7 +103,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_13",
-    installable: true,
     vendor: true,
     installed_location: "rfs/apq/gnss/readonly/vendor/firmware",
     symlink_target: "/vendor/firmware",
@@ -115,7 +110,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_14",
-    installable: true,
     vendor: true,
     installed_location: "rfs/apq/gnss/readwrite",
     symlink_target: "/mnt/vendor/persist/rfs/apq/gnss",
@@ -123,7 +117,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_15",
-    installable: true,
     vendor: true,
     installed_location: "rfs/apq/gnss/shared",
     symlink_target: "/mnt/vendor/persist/rfs/shared",
@@ -131,7 +124,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_16",
-    installable: true,
     vendor: true,
     installed_location: "rfs/mdm/adsp/hlos",
     symlink_target: "/mnt/vendor/persist/hlos_rfs/shared",
@@ -139,7 +131,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_17",
-    installable: true,
     vendor: true,
     installed_location: "rfs/mdm/adsp/ramdumps",
     symlink_target: "/data/vendor/tombstones/rfs/lpass",
@@ -147,7 +138,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_18",
-    installable: true,
     vendor: true,
     installed_location: "rfs/mdm/adsp/readonly/firmware",
     symlink_target: "/vendor/firmware_mnt",
@@ -155,7 +145,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_19",
-    installable: true,
     vendor: true,
     installed_location: "rfs/mdm/adsp/readonly/vendor/firmware",
     symlink_target: "/vendor/firmware",
@@ -163,7 +152,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_20",
-    installable: true,
     vendor: true,
     installed_location: "rfs/mdm/adsp/readwrite",
     symlink_target: "/mnt/vendor/persist/rfs/mdm/adsp",
@@ -171,7 +159,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_21",
-    installable: true,
     vendor: true,
     installed_location: "rfs/mdm/adsp/shared",
     symlink_target: "/mnt/vendor/persist/rfs/shared",
@@ -179,7 +166,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_22",
-    installable: true,
     vendor: true,
     installed_location: "rfs/mdm/cdsp/hlos",
     symlink_target: "/mnt/vendor/persist/hlos_rfs/shared",
@@ -187,7 +173,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_23",
-    installable: true,
     vendor: true,
     installed_location: "rfs/mdm/cdsp/ramdumps",
     symlink_target: "/data/vendor/tombstones/rfs/cdsp",
@@ -195,7 +180,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_24",
-    installable: true,
     vendor: true,
     installed_location: "rfs/mdm/cdsp/readonly/firmware",
     symlink_target: "/vendor/firmware_mnt",
@@ -203,7 +187,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_25",
-    installable: true,
     vendor: true,
     installed_location: "rfs/mdm/cdsp/readonly/vendor/firmware",
     symlink_target: "/vendor/firmware",
@@ -211,7 +194,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_26",
-    installable: true,
     vendor: true,
     installed_location: "rfs/mdm/cdsp/readwrite",
     symlink_target: "/mnt/vendor/persist/rfs/mdm/cdsp",
@@ -219,7 +201,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_27",
-    installable: true,
     vendor: true,
     installed_location: "rfs/mdm/cdsp/shared",
     symlink_target: "/mnt/vendor/persist/rfs/shared",
@@ -227,7 +208,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_28",
-    installable: true,
     vendor: true,
     installed_location: "rfs/mdm/mpss/hlos",
     symlink_target: "/mnt/vendor/persist/hlos_rfs/shared",
@@ -235,7 +215,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_29",
-    installable: true,
     vendor: true,
     installed_location: "rfs/mdm/mpss/ramdumps",
     symlink_target: "/data/vendor/tombstones/rfs/modem",
@@ -243,7 +222,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_30",
-    installable: true,
     vendor: true,
     installed_location: "rfs/mdm/mpss/readonly/firmware",
     symlink_target: "/vendor/firmware_mnt",
@@ -251,7 +229,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_31",
-    installable: true,
     vendor: true,
     installed_location: "rfs/mdm/mpss/readonly/vendor/firmware",
     symlink_target: "/vendor/firmware",
@@ -259,7 +236,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_32",
-    installable: true,
     vendor: true,
     installed_location: "rfs/mdm/mpss/readwrite",
     symlink_target: "/mnt/vendor/persist/rfs/mdm/mpss",
@@ -267,7 +243,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_33",
-    installable: true,
     vendor: true,
     installed_location: "rfs/mdm/mpss/shared",
     symlink_target: "/mnt/vendor/persist/rfs/shared",
@@ -275,7 +250,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_34",
-    installable: true,
     vendor: true,
     installed_location: "rfs/mdm/slpi/hlos",
     symlink_target: "/mnt/vendor/persist/hlos_rfs/shared",
@@ -283,7 +257,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_35",
-    installable: true,
     vendor: true,
     installed_location: "rfs/mdm/slpi/ramdumps",
     symlink_target: "/data/vendor/tombstones/rfs/slpi",
@@ -291,7 +264,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_36",
-    installable: true,
     vendor: true,
     installed_location: "rfs/mdm/slpi/readonly/firmware",
     symlink_target: "/vendor/firmware_mnt",
@@ -299,7 +271,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_37",
-    installable: true,
     vendor: true,
     installed_location: "rfs/mdm/slpi/readonly/vendor/firmware",
     symlink_target: "/vendor/firmware",
@@ -307,7 +278,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_38",
-    installable: true,
     vendor: true,
     installed_location: "rfs/mdm/slpi/readwrite",
     symlink_target: "/mnt/vendor/persist/rfs/mdm/slpi",
@@ -315,7 +285,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_39",
-    installable: true,
     vendor: true,
     installed_location: "rfs/mdm/slpi/shared",
     symlink_target: "/mnt/vendor/persist/rfs/shared",
@@ -323,7 +292,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_40",
-    installable: true,
     vendor: true,
     installed_location: "rfs/mdm/tn/hlos",
     symlink_target: "/mnt/vendor/persist/hlos_rfs/shared",
@@ -331,7 +299,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_41",
-    installable: true,
     vendor: true,
     installed_location: "rfs/mdm/tn/ramdumps",
     symlink_target: "/data/vendor/tombstones/rfs/tn",
@@ -339,7 +306,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_42",
-    installable: true,
     vendor: true,
     installed_location: "rfs/mdm/tn/readonly/firmware",
     symlink_target: "/vendor/firmware_mnt",
@@ -347,7 +313,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_43",
-    installable: true,
     vendor: true,
     installed_location: "rfs/mdm/tn/readonly/vendor/firmware",
     symlink_target: "/vendor/firmware",
@@ -355,7 +320,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_44",
-    installable: true,
     vendor: true,
     installed_location: "rfs/mdm/tn/readwrite",
     symlink_target: "/mnt/vendor/persist/rfs/mdm/tn",
@@ -363,7 +327,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_45",
-    installable: true,
     vendor: true,
     installed_location: "rfs/mdm/tn/shared",
     symlink_target: "/mnt/vendor/persist/rfs/shared",
@@ -371,7 +334,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_46",
-    installable: true,
     vendor: true,
     installed_location: "rfs/mdm/wpss/hlos",
     symlink_target: "/mnt/vendor/persist/hlos_rfs/shared",
@@ -379,7 +341,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_47",
-    installable: true,
     vendor: true,
     installed_location: "rfs/mdm/wpss/ramdumps",
     symlink_target: "/data/vendor/tombstones/rfs/wpss",
@@ -387,7 +348,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_48",
-    installable: true,
     vendor: true,
     installed_location: "rfs/mdm/wpss/readonly/firmware",
     symlink_target: "/vendor/firmware_mnt",
@@ -395,7 +355,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_49",
-    installable: true,
     vendor: true,
     installed_location: "rfs/mdm/wpss/readonly/vendor/firmware",
     symlink_target: "/vendor/firmware",
@@ -403,7 +362,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_50",
-    installable: true,
     vendor: true,
     installed_location: "rfs/mdm/wpss/readwrite",
     symlink_target: "/mnt/vendor/persist/rfs/mdm/wpss",
@@ -411,7 +369,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_51",
-    installable: true,
     vendor: true,
     installed_location: "rfs/mdm/wpss/shared",
     symlink_target: "/mnt/vendor/persist/rfs/shared",
@@ -419,7 +376,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_52",
-    installable: true,
     vendor: true,
     installed_location: "rfs/msm/adsp/hlos",
     symlink_target: "/mnt/vendor/persist/hlos_rfs/shared",
@@ -427,7 +383,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_53",
-    installable: true,
     vendor: true,
     installed_location: "rfs/msm/adsp/ramdumps",
     symlink_target: "/data/vendor/tombstones/rfs/lpass",
@@ -435,7 +390,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_54",
-    installable: true,
     vendor: true,
     installed_location: "rfs/msm/adsp/readonly/firmware",
     symlink_target: "/vendor/firmware_mnt",
@@ -443,7 +397,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_55",
-    installable: true,
     vendor: true,
     installed_location: "rfs/msm/adsp/readonly/vendor/firmware",
     symlink_target: "/vendor/firmware",
@@ -451,7 +404,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_56",
-    installable: true,
     vendor: true,
     installed_location: "rfs/msm/adsp/readwrite",
     symlink_target: "/mnt/vendor/persist/rfs/msm/adsp",
@@ -459,7 +411,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_57",
-    installable: true,
     vendor: true,
     installed_location: "rfs/msm/adsp/shared",
     symlink_target: "/mnt/vendor/persist/rfs/shared",
@@ -467,7 +418,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_58",
-    installable: true,
     vendor: true,
     installed_location: "rfs/msm/cdsp/hlos",
     symlink_target: "/mnt/vendor/persist/hlos_rfs/shared",
@@ -475,7 +425,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_59",
-    installable: true,
     vendor: true,
     installed_location: "rfs/msm/cdsp/ramdumps",
     symlink_target: "/data/vendor/tombstones/rfs/cdsp",
@@ -483,7 +432,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_60",
-    installable: true,
     vendor: true,
     installed_location: "rfs/msm/cdsp/readonly/firmware",
     symlink_target: "/vendor/firmware_mnt",
@@ -491,7 +439,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_61",
-    installable: true,
     vendor: true,
     installed_location: "rfs/msm/cdsp/readonly/vendor/firmware",
     symlink_target: "/vendor/firmware",
@@ -499,7 +446,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_62",
-    installable: true,
     vendor: true,
     installed_location: "rfs/msm/cdsp/readwrite",
     symlink_target: "/mnt/vendor/persist/rfs/msm/cdsp",
@@ -507,7 +453,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_63",
-    installable: true,
     vendor: true,
     installed_location: "rfs/msm/cdsp/shared",
     symlink_target: "/mnt/vendor/persist/rfs/shared",
@@ -515,7 +460,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_64",
-    installable: true,
     vendor: true,
     installed_location: "rfs/msm/mpss/hlos",
     symlink_target: "/mnt/vendor/persist/hlos_rfs/shared",
@@ -523,7 +467,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_65",
-    installable: true,
     vendor: true,
     installed_location: "rfs/msm/mpss/ramdumps",
     symlink_target: "/data/vendor/tombstones/rfs/modem",
@@ -531,7 +474,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_66",
-    installable: true,
     vendor: true,
     installed_location: "rfs/msm/mpss/readonly/firmware",
     symlink_target: "/vendor/firmware_mnt",
@@ -539,7 +481,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_67",
-    installable: true,
     vendor: true,
     installed_location: "rfs/msm/mpss/readonly/fsg",
     symlink_target: "/fsg",
@@ -547,7 +488,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_68",
-    installable: true,
     vendor: true,
     installed_location: "rfs/msm/mpss/readonly/vendor/firmware",
     symlink_target: "/vendor/firmware",
@@ -555,7 +495,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_69",
-    installable: true,
     vendor: true,
     installed_location: "rfs/msm/mpss/readonly/vendor/fsg",
     symlink_target: "/vendor/fsg",
@@ -563,7 +502,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_70",
-    installable: true,
     vendor: true,
     installed_location: "rfs/msm/mpss/readwrite",
     symlink_target: "/mnt/vendor/persist/rfs/msm/mpss",
@@ -571,7 +509,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_71",
-    installable: true,
     vendor: true,
     installed_location: "rfs/msm/mpss/shared",
     symlink_target: "/mnt/vendor/persist/rfs/shared",
@@ -579,7 +516,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_72",
-    installable: true,
     vendor: true,
     installed_location: "rfs/msm/slpi/hlos",
     symlink_target: "/mnt/vendor/persist/hlos_rfs/shared",
@@ -587,7 +523,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_73",
-    installable: true,
     vendor: true,
     installed_location: "rfs/msm/slpi/ramdumps",
     symlink_target: "/data/vendor/tombstones/rfs/slpi",
@@ -595,7 +530,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_74",
-    installable: true,
     vendor: true,
     installed_location: "rfs/msm/slpi/readonly/firmware",
     symlink_target: "/vendor/firmware_mnt",
@@ -603,7 +537,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_75",
-    installable: true,
     vendor: true,
     installed_location: "rfs/msm/slpi/readonly/vendor/firmware",
     symlink_target: "/vendor/firmware",
@@ -611,7 +544,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_76",
-    installable: true,
     vendor: true,
     installed_location: "rfs/msm/slpi/readwrite",
     symlink_target: "/mnt/vendor/persist/rfs/msm/slpi",
@@ -619,7 +551,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_77",
-    installable: true,
     vendor: true,
     installed_location: "rfs/msm/slpi/shared",
     symlink_target: "/mnt/vendor/persist/rfs/shared",
@@ -627,7 +558,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_78",
-    installable: true,
     vendor: true,
     installed_location: "rfs/msm/wpss/hlos",
     symlink_target: "/mnt/vendor/persist/hlos_rfs/shared",
@@ -635,7 +565,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_79",
-    installable: true,
     vendor: true,
     installed_location: "rfs/msm/wpss/ramdumps",
     symlink_target: "/data/vendor/tombstones/rfs/wpss",
@@ -643,7 +572,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_80",
-    installable: true,
     vendor: true,
     installed_location: "rfs/msm/wpss/readonly/firmware",
     symlink_target: "/vendor/firmware_mnt",
@@ -651,7 +579,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_81",
-    installable: true,
     vendor: true,
     installed_location: "rfs/msm/wpss/readonly/vendor/firmware",
     symlink_target: "/vendor/firmware",
@@ -659,7 +586,6 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_82",
-    installable: true,
     vendor: true,
     installed_location: "rfs/msm/wpss/readwrite",
     symlink_target: "/mnt/vendor/persist/rfs/msm/wpss",
@@ -667,9 +593,497 @@ install_symlink {
 
 install_symlink {
     name: "marvel_vendor_symlink_83",
-    installable: true,
     vendor: true,
     installed_location: "rfs/msm/wpss/shared",
     symlink_target: "/mnt/vendor/persist/rfs/shared",
 }
 
+
+// Preserve the RETEU fragment filenames and bytes. The base manifest and
+// SKU manifests are assembled by Make from the device BoardConfig.
+prebuilt_etc {
+    name: "marvel_reteu_vintf_fragments",
+    vendor: true,
+    relative_install_path: "vintf/manifest",
+    srcs: [
+        "proprietary/vendor/etc/vintf/manifest/ImsRtpService-aidl.xml",
+        "proprietary/vendor/etc/vintf/manifest/android.hardware.drm-service.clearkey.xml",
+        "proprietary/vendor/etc/vintf/manifest/android.hardware.drm-service.xml",
+        "proprietary/vendor/etc/vintf/manifest/android.hardware.gnss-aidl-service-qti.xml",
+        "proprietary/vendor/etc/vintf/manifest/android.hardware.graphics.mapper-impl-qti-display.xml",
+        "proprietary/vendor/etc/vintf/manifest/android.hardware.health-service.qti.xml",
+        "proprietary/vendor/etc/vintf/manifest/android.hardware.radio.config.xml",
+        "proprietary/vendor/etc/vintf/manifest/android.hardware.radio.data.xml",
+        "proprietary/vendor/etc/vintf/manifest/android.hardware.radio.messaging.xml",
+        "proprietary/vendor/etc/vintf/manifest/android.hardware.radio.modem.xml",
+        "proprietary/vendor/etc/vintf/manifest/android.hardware.radio.network.xml",
+        "proprietary/vendor/etc/vintf/manifest/android.hardware.radio.sap.xml",
+        "proprietary/vendor/etc/vintf/manifest/android.hardware.radio.sim.xml",
+        "proprietary/vendor/etc/vintf/manifest/android.hardware.radio.voice.xml",
+        "proprietary/vendor/etc/vintf/manifest/android.hardware.secure_element.xml",
+        "proprietary/vendor/etc/vintf/manifest/android.hardware.security.keymint-service-qti.xml",
+        "proprietary/vendor/etc/vintf/manifest/android.hardware.sensors-multihal.xml",
+        "proprietary/vendor/etc/vintf/manifest/android.hardware.thermal-service.qti.xml",
+        "proprietary/vendor/etc/vintf/manifest/android.hardware.usb-service.qti.xml",
+        "proprietary/vendor/etc/vintf/manifest/android.hardware.wifi-service.xml",
+        "proprietary/vendor/etc/vintf/manifest/android.hardware.wifi.hostapd.xml",
+        "proprietary/vendor/etc/vintf/manifest/android.hardware.wifi.supplicant.xml",
+        "proprietary/vendor/etc/vintf/manifest/atfwd-saidl.xml",
+        "proprietary/vendor/etc/vintf/manifest/bluetooth_audio.xml",
+        "proprietary/vendor/etc/vintf/manifest/boot-service.qti.xml",
+        "proprietary/vendor/etc/vintf/manifest/bttpi-saidl.xml",
+        "proprietary/vendor/etc/vintf/manifest/c2_manifest_vendor_audio.xml",
+        "proprietary/vendor/etc/vintf/manifest/com.motorola.hardware.camera.postprocess-impl.xml",
+        "proprietary/vendor/etc/vintf/manifest/com.motorola.hardware.display.panel-service.xml",
+        "proprietary/vendor/etc/vintf/manifest/com.motorola.hardware.display.touch.xml",
+        "proprietary/vendor/etc/vintf/manifest/com.motorola.thermalstatus.xml",
+        "proprietary/vendor/etc/vintf/manifest/dataconnection-saidl.xml",
+        "proprietary/vendor/etc/vintf/manifest/datafactoryservice-saidl.xml",
+        "proprietary/vendor/etc/vintf/manifest/deviceinfo-saidl.xml",
+        "proprietary/vendor/etc/vintf/manifest/dms-service.xml",
+        "proprietary/vendor/etc/vintf/manifest/dpm-saidl.xml",
+        "proprietary/vendor/etc/vintf/manifest/face-default_3.xml",
+        "proprietary/vendor/etc/vintf/manifest/imsdcservice-saidl.xml",
+        "proprietary/vendor/etc/vintf/manifest/manifest_IMoto_AIDL_Fingerprint.xml",
+        "proprietary/vendor/etc/vintf/manifest/manifest_identity_credential.xml",
+        "proprietary/vendor/etc/vintf/manifest/manifest_non_qmaa.xml",
+        "proprietary/vendor/etc/vintf/manifest/manifest_non_qmaa_extn.xml",
+        "proprietary/vendor/etc/vintf/manifest/memtrack_qti.xml",
+        "proprietary/vendor/etc/vintf/manifest/motorola.hardware.fdr.service.xml",
+        "proprietary/vendor/etc/vintf/manifest/motorola.hardware.haptic.xml",
+        "proprietary/vendor/etc/vintf/manifest/motorola.hardware.health.service.xml",
+        "proprietary/vendor/etc/vintf/manifest/motorola.hardware.health.storage.service.xml",
+        "proprietary/vendor/etc/vintf/manifest/motorola.hardware.input@1.1-service.xml",
+        "proprietary/vendor/etc/vintf/manifest/motorola.hardware.rpmb.service.xml",
+        "proprietary/vendor/etc/vintf/manifest/motorola.hardware.sensorext.service.xml",
+        "proprietary/vendor/etc/vintf/manifest/mwqem-saidl.xml",
+        "proprietary/vendor/etc/vintf/manifest/nfc-service-nxp.xml",
+        "proprietary/vendor/etc/vintf/manifest/power.xml",
+        "proprietary/vendor/etc/vintf/manifest/qcrilhook-saidl.xml",
+        "proprietary/vendor/etc/vintf/manifest/qesdk-manager.xml",
+        "proprietary/vendor/etc/vintf/manifest/qms-saidl.xml",
+        "proprietary/vendor/etc/vintf/manifest/qtiradio-saidl.xml",
+        "proprietary/vendor/etc/vintf/manifest/vendor.dolby.media.c2.v12@1.0-service.xml",
+        "proprietary/vendor/etc/vintf/manifest/vendor.motorola.hardware.sxf.service.xml",
+        "proprietary/vendor/etc/vintf/manifest/vendor.qti.camera.offlinecamera-impl.xml",
+        "proprietary/vendor/etc/vintf/manifest/vendor.qti.camera.provider.xml",
+        "proprietary/vendor/etc/vintf/manifest/vendor.qti.diag.hal.service.xml",
+        "proprietary/vendor/etc/vintf/manifest/vendor.qti.gnss-service.xml",
+        "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.alarm.xml",
+        "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.data.connectionaidl.xml",
+        "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.data.iwlandata.xml",
+        "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.display.allocator-service.xml",
+        "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.display.composer-service.xml",
+        "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.display.demura-service.xml",
+        "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.embmssl.xml",
+        "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.lights.service.xml",
+        "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.limits-service.xml",
+        "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.perf2.xml",
+        "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.power.powermodule.xml",
+        "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.qseecom@1.0-service.xml",
+        "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.radio.am.xml",
+        "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.radio.ims.xml",
+        "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.radio.lpa.xml",
+        "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.radio.qtiradioconfig.xml",
+        "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.radio.uim.xml",
+        "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.radio.uim_remote_client.xml",
+        "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.radio.uim_remote_server.xml",
+        "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.secureprocessor.xml",
+        "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.sensorscalibrate.xml",
+        "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.servicetrackeraidl-service.xml",
+        "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.soter-service.xml",
+        "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.tetheroffload.service.xml",
+        "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.trustedui-aidl-service.xml",
+        "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.vibrator.service.xml",
+        "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.wifidisplaysession-service.xml",
+        "proprietary/vendor/etc/vintf/manifest/vendor.qti.ims.factoryaidlservice.xml",
+        "proprietary/vendor/etc/vintf/manifest/vendor.qti.memory.pasrmanager-service.xml",
+        "proprietary/vendor/etc/vintf/manifest/vendor.qti.qccvndhal_aidl-service.xml",
+        "proprietary/vendor/etc/vintf/manifest/vendor.qti.qspa-service.xml",
+        "proprietary/vendor/etc/vintf/manifest/vendor.qti.qspmhal-service.xml",
+        "proprietary/vendor/etc/vintf/manifest/vendor.zuialarm.hardware.alarm@1.0-service.xml",
+    ],
+}
+
+// OEM QSPA config lives in a nested directory; do not promote it to a
+// libvintf top-level fragment.
+prebuilt_etc {
+    name: "marvel_reteu_qspa_vintf",
+    vendor: true,
+    relative_install_path: "vintf/manifest/qspa",
+    src: "proprietary/vendor/etc/vintf/manifest/qspa/qspa-nav.xml",
+    filename_from_src: true,
+}
+
+prebuilt_apex {
+    name: "marvel_widevine_apex",
+    apex_name: "com.google.android.widevine",
+    vendor: true,
+    src: "proprietary/vendor/apex/com.google.android.widevine.nonupdatable.apex",
+    filename: "com.google.android.widevine.nonupdatable.apex",
+}
+
+cc_prebuilt_binary {
+    name: "toolbox_vendor",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    stem: "toolbox",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/bin/toolbox"],
+        default: [],
+    }),
+    symlinks: [
+        "getevent",
+        "getfattr",
+        "getprop",
+        "modprobe",
+        "sendevent2",
+        "setfattr",
+        "setprop",
+        "start",
+        "stop",
+    ],
+}
+
+cc_prebuilt_binary {
+    name: "toybox_vendor",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    stem: "toybox_vendor",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/bin/toybox_vendor"],
+        default: [],
+    }),
+    symlinks: [
+        "[",
+        "acpi",
+        "base64",
+        "basename",
+        "blockdev",
+        "brctl",
+        "cal",
+        "cat",
+        "chattr",
+        "chcon",
+        "chgrp",
+        "chmod",
+        "chown",
+        "chroot",
+        "chrt",
+        "cksum",
+        "clear",
+        "cmp",
+        "comm",
+        "cp",
+        "cpio",
+        "cut",
+        "date",
+        "dd",
+        "devmem",
+        "df",
+        "diff",
+        "dirname",
+        "dmesg",
+        "dos2unix",
+        "du",
+        "echo",
+        "egrep",
+        "env",
+        "expand",
+        "expr",
+        "fallocate",
+        "false",
+        "fgrep",
+        "file",
+        "find",
+        "flock",
+        "fmt",
+        "free",
+        "fsync",
+        "getconf",
+        "getenforce",
+        "grep",
+        "groups",
+        "gunzip",
+        "gzip",
+        "head",
+        "hostname",
+        "hwclock",
+        "i2cdetect",
+        "i2cdump",
+        "i2cget",
+        "i2cset",
+        "iconv",
+        "id",
+        "ifconfig",
+        "inotifyd",
+        "insmod",
+        "install",
+        "ionice",
+        "iorenice",
+        "kill",
+        "killall",
+        "ln",
+        "load_policy",
+        "log",
+        "logger",
+        "logname",
+        "losetup",
+        "ls",
+        "lsattr",
+        "lsmod",
+        "lsof",
+        "lspci",
+        "lsusb",
+        "md5sum",
+        "microcom",
+        "mkdir",
+        "mkfifo",
+        "mknod",
+        "mkswap",
+        "mktemp",
+        "modinfo",
+        "more",
+        "mount",
+        "mountpoint",
+        "mv",
+        "nc",
+        "netcat",
+        "netstat",
+        "nice",
+        "nl",
+        "nohup",
+        "nproc",
+        "nsenter",
+        "od",
+        "paste",
+        "patch",
+        "pgrep",
+        "pidof",
+        "pkill",
+        "pmap",
+        "printenv",
+        "printf",
+        "ps",
+        "pwd",
+        "readelf",
+        "readlink",
+        "realpath",
+        "renice",
+        "restorecon",
+        "rm",
+        "rmdir",
+        "rmmod",
+        "rtcwake",
+        "runcon",
+        "sed",
+        "sendevent",
+        "seq",
+        "setenforce",
+        "setsid",
+        "sha1sum",
+        "sha224sum",
+        "sha256sum",
+        "sha384sum",
+        "sha512sum",
+        "sleep",
+        "sort",
+        "split",
+        "stat",
+        "strings",
+        "stty",
+        "swapoff",
+        "swapon",
+        "sync",
+        "sysctl",
+        "tac",
+        "tail",
+        "tar",
+        "taskset",
+        "tee",
+        "time",
+        "timeout",
+        "top",
+        "touch",
+        "tr",
+        "true",
+        "truncate",
+        "tty",
+        "uclampset",
+        "ulimit",
+        "umount",
+        "uname",
+        "uniq",
+        "unix2dos",
+        "unlink",
+        "unshare",
+        "uptime",
+        "usleep",
+        "uudecode",
+        "uuencode",
+        "uuidgen",
+        "vi",
+        "vmstat",
+        "watch",
+        "wc",
+        "which",
+        "whoami",
+        "xargs",
+        "xxd",
+        "yes",
+        "zcat",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "gralloc.default",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "hw",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/hw/gralloc.default.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "libeffects",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    header_libs: ["libeffects_headers"],
+    export_header_lib_headers: ["libeffects_headers"],
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/libeffects.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "libreference-ril",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/libreference-ril.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "libril",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/libril.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "libclearkeycasplugin",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "mediacas",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/mediacas/libclearkeycasplugin.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "libdrmclearkeyplugin",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "mediadrm",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/mediadrm/libdrmclearkeyplugin.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "libbundlewrapper",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "soundfx",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/soundfx/libbundlewrapper.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "libdownmix",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "soundfx",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/soundfx/libdownmix.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "libdynproc",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "soundfx",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/soundfx/libdynproc.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "libeffectproxy",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "soundfx",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/soundfx/libeffectproxy.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "libhapticgenerator",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "soundfx",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/soundfx/libhapticgenerator.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "libldnhncr",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "soundfx",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/soundfx/libldnhncr.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "libreverbwrapper",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "soundfx",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/soundfx/libreverbwrapper.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "libvisualizer",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "soundfx",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/soundfx/libvisualizer.so"],
+        default: [],
+    }),
+}
