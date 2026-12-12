@@ -1,4 +1,6 @@
 # Packaged stock executables, APKs and vendor overlays.
+
+ifeq ($(TARGET_DEVICE),marvel)
 LOCAL_PATH := $(call my-dir)
 
 include $(CLEAR_VARS)
@@ -52,3 +54,5 @@ $(eval $(call marvel-reteu-presigned-apk,proprietary/vendor/overlay/SystemUI__au
 $(eval $(call marvel-reteu-presigned-apk,proprietary/vendor/overlay/WifiRes6GhzEnable.apk,overlay))
 $(eval $(call marvel-reteu-presigned-apk,proprietary/vendor/overlay/WifiResSoftap80211axEnable.apk,overlay))
 $(eval $(call marvel-reteu-presigned-apk,proprietary/vendor/overlay/framework-res__auto_generated_rro_vendor.apk,overlay))
+
+endif # TARGET_DEVICE == marvel
