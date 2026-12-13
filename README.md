@@ -127,6 +127,51 @@ libraries and the source system/host variants. Confirm library resolution
 and test non-offloaded/offloaded A2DP, SCO and BLE audio on actual RETEU
 hardware. Do not equate graph generation with audio validation.
 
+## Generated install graph: RFS, CneApp, and display
+
+The paired Device Draft selects stock RETEU graphics; Qualcomm's alternate
+sm8650 display namespace is not exported to Make for Marvel. Qualified
+Soong references still resolve against the same sm8650 source namespace,
+and the QSSI system-side display/header namespaces, boot control, IPA,
+dataservices, thermal and WLAN exports are unchanged. This is a product
+provider decision, not a duplicate-rule exception. Retain the original
+RETEU Composer3 V2 service, Allocator V1 service, their init and VINTF
+registration, HIDL Mapper 4.0, Gralloc, DRM, Demura, panel, display boot
+setup, Adreno links and proprietary interfaces. The stock Composer also
+uses the Allocator V2 *client* library from VNDK 34; do not infer its
+client dependency from its allocator service manifest. The alternate CAF
+Composer advertises V3 and is not interchangeable with this cohort.
+Direct ELF dependencies of the seven inspected display binaries/libraries
+are present by basename in the RETEU payload, ARM64 VNDK 34, or platform
+runtime; this does not prove runtime symbol resolution or panel operation.
+
+The generated d61a2d2 install report was reconciled path by path:
+72 RFS links are owned by Qualcomm common and the additional
+`rfs/msm/mpss/readonly/vendor/fsg` link by LineageOS hardware/motorola.
+The Qualcomm Core Utils module owns the CneApp JNI symlink. Explicitly
+select these upstream modules: merely deleting Marvel's copy would not
+ensure that an emitted rule is actually packaged. Their 74 destinations
+and targets are unchanged. Nine non-overlapping RETEU links remain in
+this tree, including the distinct `rfs/msm/mpss/readonly/fsg -> /fsg`,
+the WLAN firmware links and the Adreno links.
+
+The CneApp APK DEX loads `vndfwk_detect_jni.qti_vendor`. The app link
+still points to the exact stock JNI binary at its original vendor path,
+which in turn requires the matching stock `libqti_vndfwk_detect_vendor`.
+Use the already gated vendor-only prebuilt preference for that pair rather
+than parallel CopyFiles rules. The two unsuffixed, mixed-variant detector
+mirrors and the private RETEU `libdrm.so` are staged in existing embedded
+ODM: stock vendor clients resolve their original SONAMEs there and the
+ROM keeps its source build variants. This uses the same standard linker
+lookup as the previously verified Bluetooth graph change. No new
+partition or loader policy is introduced.
+
+Compare Make's evaluated `PRODUCT_COPY_FILES` with the generated Soong
+rules as well as running a duplicate-only scan on the latter. The input
+duplicate report enumerates all 75 reported Soong-only conflicts, not the
+full Soong-versus-Make intersection. No complete generated graph for
+this revision or device validation has been run here.
+
 ## Verification and limits
 
 Validated the effective copy sources and paths, same-path prebuilt inputs,

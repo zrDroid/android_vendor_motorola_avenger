@@ -37,6 +37,84 @@ PRODUCT_COPY_FILES += \
     vendor/motorola/marvel/proprietary/vendor/etc/init/vndservicemanager.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/vndservicemanager.reteu.rc \
     vendor/motorola/marvel/proprietary/vendor/etc/init/android.hardware.health-service.qti.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.health-service.qti.reteu.rc
 
+# Shared Qualcomm RFS links, Motorola FSG, and the Core Utils CneApp link.
+# RETEU-only firmware, Adreno, and /fsg links are still selected below.
+PRODUCT_PACKAGES += \
+    CneApp.libvndfwk_detect_jni.qti_vendor_symlink \
+    rfs_apq_gnss_hlos_symlink \
+    rfs_apq_gnss_ramdumps_symlink \
+    rfs_apq_gnss_readonly_firmware_symlink \
+    rfs_apq_gnss_readonly_vendor_firmware_symlink \
+    rfs_apq_gnss_readwrite_symlink \
+    rfs_apq_gnss_shared_symlink \
+    rfs_mdm_adsp_hlos_symlink \
+    rfs_mdm_adsp_ramdumps_symlink \
+    rfs_mdm_adsp_readonly_firmware_symlink \
+    rfs_mdm_adsp_readonly_vendor_firmware_symlink \
+    rfs_mdm_adsp_readwrite_symlink \
+    rfs_mdm_adsp_shared_symlink \
+    rfs_mdm_cdsp_hlos_symlink \
+    rfs_mdm_cdsp_ramdumps_symlink \
+    rfs_mdm_cdsp_readonly_firmware_symlink \
+    rfs_mdm_cdsp_readonly_vendor_firmware_symlink \
+    rfs_mdm_cdsp_readwrite_symlink \
+    rfs_mdm_cdsp_shared_symlink \
+    rfs_mdm_mpss_hlos_symlink \
+    rfs_mdm_mpss_ramdumps_symlink \
+    rfs_mdm_mpss_readonly_firmware_symlink \
+    rfs_mdm_mpss_readonly_vendor_firmware_symlink \
+    rfs_mdm_mpss_readwrite_symlink \
+    rfs_mdm_mpss_shared_symlink \
+    rfs_mdm_slpi_hlos_symlink \
+    rfs_mdm_slpi_ramdumps_symlink \
+    rfs_mdm_slpi_readonly_firmware_symlink \
+    rfs_mdm_slpi_readonly_vendor_firmware_symlink \
+    rfs_mdm_slpi_readwrite_symlink \
+    rfs_mdm_slpi_shared_symlink \
+    rfs_mdm_tn_hlos_symlink \
+    rfs_mdm_tn_ramdumps_symlink \
+    rfs_mdm_tn_readonly_firmware_symlink \
+    rfs_mdm_tn_readonly_vendor_firmware_symlink \
+    rfs_mdm_tn_readwrite_symlink \
+    rfs_mdm_tn_shared_symlink \
+    rfs_mdm_wpss_hlos_symlink \
+    rfs_mdm_wpss_ramdumps_symlink \
+    rfs_mdm_wpss_readonly_firmware_symlink \
+    rfs_mdm_wpss_readonly_vendor_firmware_symlink \
+    rfs_mdm_wpss_readwrite_symlink \
+    rfs_mdm_wpss_shared_symlink \
+    rfs_msm_adsp_hlos_symlink \
+    rfs_msm_adsp_ramdumps_symlink \
+    rfs_msm_adsp_readonly_firmware_symlink \
+    rfs_msm_adsp_readonly_vendor_firmware_symlink \
+    rfs_msm_adsp_readwrite_symlink \
+    rfs_msm_adsp_shared_symlink \
+    rfs_msm_cdsp_hlos_symlink \
+    rfs_msm_cdsp_ramdumps_symlink \
+    rfs_msm_cdsp_readonly_firmware_symlink \
+    rfs_msm_cdsp_readonly_vendor_firmware_symlink \
+    rfs_msm_cdsp_readwrite_symlink \
+    rfs_msm_cdsp_shared_symlink \
+    rfs_msm_mpss_hlos_symlink \
+    rfs_msm_mpss_ramdumps_symlink \
+    rfs_msm_mpss_readonly_firmware_symlink \
+    rfs_msm_mpss_readonly_vendor_firmware_symlink \
+    rfs_msm_mpss_readonly_vendor_fsg_symlink \
+    rfs_msm_mpss_readwrite_symlink \
+    rfs_msm_mpss_shared_symlink \
+    rfs_msm_slpi_hlos_symlink \
+    rfs_msm_slpi_ramdumps_symlink \
+    rfs_msm_slpi_readonly_firmware_symlink \
+    rfs_msm_slpi_readonly_vendor_firmware_symlink \
+    rfs_msm_slpi_readwrite_symlink \
+    rfs_msm_slpi_shared_symlink \
+    rfs_msm_wpss_hlos_symlink \
+    rfs_msm_wpss_ramdumps_symlink \
+    rfs_msm_wpss_readonly_firmware_symlink \
+    rfs_msm_wpss_readonly_vendor_firmware_symlink \
+    rfs_msm_wpss_readwrite_symlink \
+    rfs_msm_wpss_shared_symlink
+
 # RETEU APKs, APEX and VINTF fragments have their own package rules.
 PRODUCT_PACKAGES += \
     marvel_reteu_vintf_fragments \
@@ -74,7 +152,6 @@ PRODUCT_PACKAGES += \
     toybox_vendor
 
 PRODUCT_PACKAGES += \
-    marvel_vendor_symlink_00 \
     marvel_vendor_symlink_01 \
     marvel_vendor_symlink_02 \
     marvel_vendor_symlink_03 \
@@ -83,80 +160,7 @@ PRODUCT_PACKAGES += \
     marvel_vendor_symlink_07 \
     marvel_vendor_symlink_08 \
     marvel_vendor_symlink_09 \
-    marvel_vendor_symlink_10 \
-    marvel_vendor_symlink_11 \
-    marvel_vendor_symlink_12 \
-    marvel_vendor_symlink_13 \
-    marvel_vendor_symlink_14 \
-    marvel_vendor_symlink_15 \
-    marvel_vendor_symlink_16 \
-    marvel_vendor_symlink_17 \
-    marvel_vendor_symlink_18 \
-    marvel_vendor_symlink_19 \
-    marvel_vendor_symlink_20 \
-    marvel_vendor_symlink_21 \
-    marvel_vendor_symlink_22 \
-    marvel_vendor_symlink_23 \
-    marvel_vendor_symlink_24 \
-    marvel_vendor_symlink_25 \
-    marvel_vendor_symlink_26 \
-    marvel_vendor_symlink_27 \
-    marvel_vendor_symlink_28 \
-    marvel_vendor_symlink_29 \
-    marvel_vendor_symlink_30 \
-    marvel_vendor_symlink_31 \
-    marvel_vendor_symlink_32 \
-    marvel_vendor_symlink_33 \
-    marvel_vendor_symlink_34 \
-    marvel_vendor_symlink_35 \
-    marvel_vendor_symlink_36 \
-    marvel_vendor_symlink_37 \
-    marvel_vendor_symlink_38 \
-    marvel_vendor_symlink_39 \
-    marvel_vendor_symlink_40 \
-    marvel_vendor_symlink_41 \
-    marvel_vendor_symlink_42 \
-    marvel_vendor_symlink_43 \
-    marvel_vendor_symlink_44 \
-    marvel_vendor_symlink_45 \
-    marvel_vendor_symlink_46 \
-    marvel_vendor_symlink_47 \
-    marvel_vendor_symlink_48 \
-    marvel_vendor_symlink_49 \
-    marvel_vendor_symlink_50 \
-    marvel_vendor_symlink_51 \
-    marvel_vendor_symlink_52 \
-    marvel_vendor_symlink_53 \
-    marvel_vendor_symlink_54 \
-    marvel_vendor_symlink_55 \
-    marvel_vendor_symlink_56 \
-    marvel_vendor_symlink_57 \
-    marvel_vendor_symlink_58 \
-    marvel_vendor_symlink_59 \
-    marvel_vendor_symlink_60 \
-    marvel_vendor_symlink_61 \
-    marvel_vendor_symlink_62 \
-    marvel_vendor_symlink_63 \
-    marvel_vendor_symlink_64 \
-    marvel_vendor_symlink_65 \
-    marvel_vendor_symlink_66 \
-    marvel_vendor_symlink_67 \
-    marvel_vendor_symlink_68 \
-    marvel_vendor_symlink_69 \
-    marvel_vendor_symlink_70 \
-    marvel_vendor_symlink_71 \
-    marvel_vendor_symlink_72 \
-    marvel_vendor_symlink_73 \
-    marvel_vendor_symlink_74 \
-    marvel_vendor_symlink_75 \
-    marvel_vendor_symlink_76 \
-    marvel_vendor_symlink_77 \
-    marvel_vendor_symlink_78 \
-    marvel_vendor_symlink_79 \
-    marvel_vendor_symlink_80 \
-    marvel_vendor_symlink_81 \
-    marvel_vendor_symlink_82 \
-    marvel_vendor_symlink_83
+    marvel_vendor_symlink_67
 
 PRODUCT_COPY_FILES += \
     vendor/motorola/marvel/proprietary/vendor/bin/ATFWD-daemon:$(TARGET_COPY_OUT_VENDOR)/bin/ATFWD-daemon \
@@ -1667,7 +1671,7 @@ PRODUCT_COPY_FILES += \
     vendor/motorola/marvel/proprietary/vendor/lib64/libdpmqmihal.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libdpmqmihal.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/libdpp_manager.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libdpp_manager.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/libdpps.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libdpps.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/libdrm.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libdrm.so \
+    vendor/motorola/marvel/proprietary/vendor/lib64/libdrm.so:$(TARGET_COPY_OUT_ODM)/lib64/libdrm.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/libdrmfs.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libdrmfs.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/libdrmtime.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libdrmtime.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/libdrmutils.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libdrmutils.so \
@@ -1965,8 +1969,7 @@ PRODUCT_COPY_FILES += \
     vendor/motorola/marvel/proprietary/vendor/lib64/libqti-qesdk-secure.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libqti-qesdk-secure.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/libqti-util.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libqti-util.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/libqti-utils.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libqti-utils.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/libqti_vndfwk_detect.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libqti_vndfwk_detect.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/libqti_vndfwk_detect_vendor.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libqti_vndfwk_detect_vendor.so \
+    vendor/motorola/marvel/proprietary/vendor/lib64/libqti_vndfwk_detect.so:$(TARGET_COPY_OUT_ODM)/lib64/libqti_vndfwk_detect.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/libqtigefar.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libqtigefar.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/libqtiidentitycredential.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libqtiidentitycredential.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/libqtikeymaster4.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libqtikeymaster4.so \
@@ -2093,8 +2096,7 @@ PRODUCT_COPY_FILES += \
     vendor/motorola/marvel/proprietary/vendor/lib64/libvidhance.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libvidhance.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/libvmfilexfer.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libvmfilexfer.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/libvmmem.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libvmmem.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/libvndfwk_detect_jni.qti.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libvndfwk_detect_jni.qti.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/libvndfwk_detect_jni.qti_vendor.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libvndfwk_detect_jni.qti_vendor.so \
+    vendor/motorola/marvel/proprietary/vendor/lib64/libvndfwk_detect_jni.qti.so:$(TARGET_COPY_OUT_ODM)/lib64/libvndfwk_detect_jni.qti.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/libvui_dmgr.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libvui_dmgr.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/libvui_dmgr_client.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libvui_dmgr_client.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/libvui_intf.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libvui_intf.so \
