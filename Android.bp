@@ -1322,22 +1322,14 @@ cc_prebuilt_library_shared {
     }),
 }
 
+// RETEU's legacy plug-in uses the two OEM session libraries in embedded ODM.
 cc_prebuilt_library_shared {
-    name: "libbluetooth_audio_session",
+    name: "audio.bluetooth.default",
     defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "hw",
     prefer: true,
     srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
-        true: ["proprietary/vendor/lib64/libbluetooth_audio_session.so"],
-        default: [],
-    }),
-}
-
-cc_prebuilt_library_shared {
-    name: "libbluetooth_audio_session_aidl",
-    defaults: ["marvel_reteu_prebuilt_defaults"],
-    prefer: true,
-    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
-        true: ["proprietary/vendor/lib64/libbluetooth_audio_session_aidl.so"],
+        true: ["proprietary/vendor/lib64/hw/audio.bluetooth.default.so"],
         default: [],
     }),
 }

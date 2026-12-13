@@ -84,6 +84,49 @@ The build consumes the separately verified Phase 3A kernel and DLKM inputs.
   frozen BootControl AIDL/HIDL libraries come from the same source graph.
   Stock payloads not installed by this profile are kept as extraction evidence.
 
+## Bluetooth Audio: legacy OEM private ABI
+
+Do not prefer the RETEU session ELF libraries over the source Soong modules.
+In this Soong release, the partition invariant compares declared ownership,
+not the final installed image variant: the source AIDL session library is
+`vendor_available` and also serves device system and host; `vendor: true`
+is not equivalent. Adding `vendor_available` alone would give a nonempty
+prebuilt source to the system variant too. This branch's generic
+`target.vendor.srcs` handling is for source library compilers, not the
+prebuilt's source supplier.
+
+Keep both ROM session modules and their headers in Soong. Package the two
+unmodified OEM session libraries in Marvel's existing embedded ODM, at
+`/vendor/odm/lib64`. Android exposes it via `/odm/lib64`; its standard
+vendor and SP-HAL namespaces search that directory before `/vendor/lib64`,
+while the framework system namespace does not search it. No partition,
+linker configuration, policy, source patch or ABI waiver is added. Neither
+OEM library is advertised as a compile-time provider. Preferred OEM
+plug-ins at the original vendor HAL paths keep their original binaries;
+their dependencies resolve by the unchanged SONAMEs.
+
+The selection is necessary for the OEM C++ ABI: RETEU's
+`audio.bluetooth.default.so` imports the no-argument
+`BluetoothAudioSession::IsSessionReady()`, while the ROM AIDL session
+implementation uses `IsSessionReady(bool)`. The RETEU AIDL session uses
+the frozen Bluetooth Audio V3 NDK interface; the ROM source uses V6. Keep
+the existing QTI Bluetooth provider, V3 dependencies and HIDL interfaces
+unchanged. This is an ELF/source comparison, not device playback evidence.
+
+The remaining same-path preferred prebuilts were checked against their
+source partition, architecture and exposed headers. In particular
+`libeffects` retains its re-export, and Wi-Fi client headers are a
+separate source module. The optional source `downmixtest` uses internal
+source headers; it is not part of this OEM effects product and is not
+validated against the blob. No production source consumer needing those
+private downmix headers was identified; source static effect tests are
+outside the shared OEM selections.
+
+After `m nothing`, inspect packaged paths for both embedded ODM session
+libraries and the source system/host variants. Confirm library resolution
+and test non-offloaded/offloaded A2DP, SCO and BLE audio on actual RETEU
+hardware. Do not equate graph generation with audio validation.
+
 ## Verification and limits
 
 Validated the effective copy sources and paths, same-path prebuilt inputs,

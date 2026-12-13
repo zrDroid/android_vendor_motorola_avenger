@@ -17,9 +17,14 @@ PRODUCT_PACKAGES += \
     vndservice \
     android.hardware.health-service.qti \
     libwpa_client \
-    libbluetooth_audio_session \
-    libbluetooth_audio_session_aidl \
+    audio.bluetooth.default \
     android.hardware.bluetooth.audio@2.0-impl
+
+# Install RETEU private sessions in embedded ODM. Android searches /odm/lib64
+# before /vendor/lib64 for vendor and SP-HAL loads; keep ROM compile variants.
+PRODUCT_COPY_FILES += \
+    vendor/motorola/marvel/proprietary/vendor/lib64/libbluetooth_audio_session.so:$(TARGET_COPY_OUT_ODM)/lib64/libbluetooth_audio_session.so \
+    vendor/motorola/marvel/proprietary/vendor/lib64/libbluetooth_audio_session_aidl.so:$(TARGET_COPY_OUT_ODM)/lib64/libbluetooth_audio_session_aidl.so
 
 # Keep the OEM init contents under RETEU-owned filenames; the source
 # module can still emit an RC recipe even when its binary is not selected.
@@ -2581,7 +2586,6 @@ PRODUCT_COPY_FILES += \
     vendor/motorola/marvel/proprietary/vendor/lib64/hw/android.hardware.renderscript@1.0-impl.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/android.hardware.renderscript@1.0-impl.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/hw/android.hardware.soundtrigger@2.2-impl.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/android.hardware.soundtrigger@2.2-impl.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/hw/android.hardware.soundtrigger@2.3-impl.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/android.hardware.soundtrigger@2.3-impl.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/hw/audio.bluetooth.default.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/audio.bluetooth.default.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/hw/audio.bluetooth_qti.default.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/audio.bluetooth_qti.default.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/hw/audio.primary.volcano.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/audio.primary.volcano.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/hw/audio.r_submix.default.so:$(TARGET_COPY_OUT_VENDOR)/lib64/hw/audio.r_submix.default.so \
