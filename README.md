@@ -17,8 +17,10 @@ The build consumes the separately verified Phase 3A kernel and DLKM inputs.
 ## Ownership in the experimental product
 
 - Normal-mode OEM HALs retain their stock binaries, dependencies, init,
-  configuration and service fragments. BootControl and Health use the OEM
-  providers in normal system boot and separate source providers in recovery.
+  configuration and service declarations where hardware-specific. BootControl
+  uses the ROM Qualcomm V1 provider in both boot modes (distinct normal and
+  recovery binaries); Health keeps the RETEU V2 provider for normal boot and
+  the existing separate recovery provider.
   The stock AIDL MediaCas example service is omitted in favor of the existing
   ROM vendor CAS APEX; its RC, instance registration and fragment have one
   owner. This does not replace the OEM Widevine APEX.
@@ -28,8 +30,10 @@ The build consumes the separately verified Phase 3A kernel and DLKM inputs.
   with the new ART; the eight RROs do not contain DEX. Widevine is imported as
   a prebuilt APEX with OEM bytes, canonical APEX identity and filename.
 - Top-level device/ODM VINTF manifests and the device matrix are assembled
-  by the device tree. Vendor fragments and the nested QSPA XML retain their
-  exact filenames, subdirectories and contents. In particular, BN, BNES, DN
+  by the device tree. Non-overlapping Vendor fragments and nested QSPA retain
+  their filenames and bytes. RETEU WLAN/hostapd/supplicant, sensors, Bluetooth
+  audio and Health declarations enter the standard and volcano manifests as
+  the original XML inputs, not as second same-path fragments. BN, BNES, DN
   and DNES are kept separate; the owning device tree selects the OEM SKU.
 - Build-generated linkage, passwd/group, filesystem metadata, ODM build
   properties and the compiled split SEPolicy are not overlaid by OEM
@@ -44,18 +48,41 @@ The build consumes the separately verified Phase 3A kernel and DLKM inputs.
   override the equivalent base package selections to preserve the OEM
   alias layout (including Motorola-specific toolbox applets).
 - Selected inherited AOSP library names have the same normal-mode paths as
-  the OEM effects, RIL, legacy gralloc and ClearKey plugins. Path-preserving
+  the OEM effects, RIL, legacy gralloc and fallback HAL libraries. Path-preserving
   preferred Soong vendor prebuilts select these stock ARM64 variants
   instead of also emitting the source install rules. They activate only
   when this product inherits the RETEU vendor configuration. They do not
   change proprietary bytes or claim compatibility for arbitrary consumers.
   The AOSP prebuilt ELF verifier only sees declared current-build module
   paths; it cannot bind raw OEM copy-rule dependencies or the VNDK 34 runtime
-  namespace. Only the 14 OEM library selections and the two RETEU multicall
-  binaries skip that module verifier. Retained blobs were checked for AArch64
+  namespace. Only the explicitly selected OEM provider replacements skip
+  that module verifier. Retained blobs were checked for AArch64
   class, library SONAME and direct DT_NEEDED filename providers: OEM vendor
   paths, the pinned VNDK 34 ARM64 core/SP snapshot, and LLNDK runtime exports. This is not a check of
   resolved symbols or of generated linker namespaces.
+
+## Kati install ownership
+
+- The non-APEX ROM AIDL V2 ClearKey service owns the binary, RC and VINTF;
+  the ROM supplies the two generic legacy DRM/CAS plugins via base_vendor.mk.
+  The CAS plugin is separate from the ClearKey AIDL HAL. The ROM CAS APEX
+  continues to own CAS service registration. RETEU's Widevine APEX is separate:
+  its manifest registers V1 IDrmFactory/widevine and its payload carries its
+  own binary, RC and libcrypto. liboemcrypto.so, OEM TEE/DRM libraries,
+  qcom_widevine_licenses.pfm, and the independent wfdhdcp service stay installed.
+- Soong emits install recipes even for some source modules that are not
+  selected for packaging. For retained same-path OEM binaries/libraries, the
+  existing Marvel-only preferred-prebuilt mechanism removes the competing
+  binary recipes. Seven OEM RC files retain the byte-identical directives and
+  service names under RETEU-owned `.reteu.rc` destinations; this keeps the
+  separate source-init recipe from colliding. No source provider RC is selected
+  for those OEM binaries. In particular, the original audio declaration still
+  precedes RETEU's `_64.rc` override.
+- The ROM owns the ARM64 BoringSSL binary and matching RC, including the
+  original early self-test enforcement, so it tests the matching ROM crypto.
+  BootControl's RC and service manifest match RETEU byte-for-byte; the
+  frozen BootControl AIDL/HIDL libraries come from the same source graph.
+  Stock payloads not installed by this profile are kept as extraction evidence.
 
 ## Verification and limits
 

@@ -695,11 +695,9 @@ prebuilt_etc {
     relative_install_path: "vintf/manifest",
     srcs: [
         "proprietary/vendor/etc/vintf/manifest/ImsRtpService-aidl.xml",
-        "proprietary/vendor/etc/vintf/manifest/android.hardware.drm-service.clearkey.xml",
         "proprietary/vendor/etc/vintf/manifest/android.hardware.drm-service.xml",
         "proprietary/vendor/etc/vintf/manifest/android.hardware.gnss-aidl-service-qti.xml",
         "proprietary/vendor/etc/vintf/manifest/android.hardware.graphics.mapper-impl-qti-display.xml",
-        "proprietary/vendor/etc/vintf/manifest/android.hardware.health-service.qti.xml",
         "proprietary/vendor/etc/vintf/manifest/android.hardware.radio.config.xml",
         "proprietary/vendor/etc/vintf/manifest/android.hardware.radio.data.xml",
         "proprietary/vendor/etc/vintf/manifest/android.hardware.radio.messaging.xml",
@@ -710,15 +708,9 @@ prebuilt_etc {
         "proprietary/vendor/etc/vintf/manifest/android.hardware.radio.voice.xml",
         "proprietary/vendor/etc/vintf/manifest/android.hardware.secure_element.xml",
         "proprietary/vendor/etc/vintf/manifest/android.hardware.security.keymint-service-qti.xml",
-        "proprietary/vendor/etc/vintf/manifest/android.hardware.sensors-multihal.xml",
         "proprietary/vendor/etc/vintf/manifest/android.hardware.thermal-service.qti.xml",
         "proprietary/vendor/etc/vintf/manifest/android.hardware.usb-service.qti.xml",
-        "proprietary/vendor/etc/vintf/manifest/android.hardware.wifi-service.xml",
-        "proprietary/vendor/etc/vintf/manifest/android.hardware.wifi.hostapd.xml",
-        "proprietary/vendor/etc/vintf/manifest/android.hardware.wifi.supplicant.xml",
         "proprietary/vendor/etc/vintf/manifest/atfwd-saidl.xml",
-        "proprietary/vendor/etc/vintf/manifest/bluetooth_audio.xml",
-        "proprietary/vendor/etc/vintf/manifest/boot-service.qti.xml",
         "proprietary/vendor/etc/vintf/manifest/bttpi-saidl.xml",
         "proprietary/vendor/etc/vintf/manifest/c2_manifest_vendor_audio.xml",
         "proprietary/vendor/etc/vintf/manifest/com.motorola.hardware.camera.postprocess-impl.xml",
@@ -1069,28 +1061,6 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libclearkeycasplugin",
-    defaults: ["marvel_reteu_prebuilt_defaults"],
-    relative_install_path: "mediacas",
-    prefer: true,
-    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
-        true: ["proprietary/vendor/lib64/mediacas/libclearkeycasplugin.so"],
-        default: [],
-    }),
-}
-
-cc_prebuilt_library_shared {
-    name: "libdrmclearkeyplugin",
-    defaults: ["marvel_reteu_prebuilt_defaults"],
-    relative_install_path: "mediadrm",
-    prefer: true,
-    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
-        true: ["proprietary/vendor/lib64/mediadrm/libdrmclearkeyplugin.so"],
-        default: [],
-    }),
-}
-
-cc_prebuilt_library_shared {
     name: "libbundlewrapper",
     defaults: ["marvel_reteu_prebuilt_defaults"],
     relative_install_path: "soundfx",
@@ -1174,6 +1144,211 @@ cc_prebuilt_library_shared {
     prefer: true,
     srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
         true: ["proprietary/vendor/lib64/soundfx/libvisualizer.so"],
+        default: [],
+    }),
+}
+
+// Retain the OEM providers at the same paths without parallel ROM rules.
+// The separate, same-name VINTF inputs are assembled by the Device tree.
+
+cc_prebuilt_binary {
+    name: "android.hardware.audio.service",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "hw",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/bin/hw/android.hardware.audio.service"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_binary {
+    name: "android.hardware.sensors-service.multihal",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "hw",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/bin/hw/android.hardware.sensors-service.multihal"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_binary {
+    name: "android.hardware.wifi-service",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "hw",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/bin/hw/android.hardware.wifi-service"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_binary {
+    name: "hostapd",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "hw",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/bin/hw/hostapd"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_binary {
+    name: "wpa_supplicant",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "hw",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/bin/hw/wpa_supplicant"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_binary {
+    name: "hostapd_cli",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/bin/hostapd_cli"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_binary {
+    name: "wpa_cli",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/bin/wpa_cli"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_binary {
+    name: "vndservicemanager",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/bin/vndservicemanager"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_binary {
+    name: "vndservice",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/bin/vndservice"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_binary {
+    name: "android.hardware.health-service.qti",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "hw",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/bin/hw/android.hardware.health-service.qti"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "audio.primary.default",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "hw",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/hw/audio.primary.default.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "local_time.default",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "hw",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/hw/local_time.default.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "power.default",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "hw",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/hw/power.default.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "vibrator.default",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "hw",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/hw/vibrator.default.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "libaudiopreprocessing",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "soundfx",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/soundfx/libaudiopreprocessing.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "libwpa_client",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/libwpa_client.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "libbluetooth_audio_session",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/libbluetooth_audio_session.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "libbluetooth_audio_session_aidl",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/libbluetooth_audio_session_aidl.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "android.hardware.bluetooth.audio@2.0-impl",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "hw",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/hw/android.hardware.bluetooth.audio@2.0-impl.so"],
         default: [],
     }),
 }
