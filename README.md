@@ -172,6 +172,41 @@ duplicate report enumerates all 75 reported Soong-only conflicts, not the
 full Soong-versus-Make intersection. No complete generated graph for
 this revision or device validation has been run here.
 
+## Provider ownership: eight secondary VINTF collisions
+
+The `a6736a85` Marvel Soong install file has no repeated direct destinations.
+It still had eight destinations shared by a prebuilt XML copy and an
+unconditional `copy-vintf-manifest-checked` recipe. That macro runs
+`assemble_vintf`; it is not just a dependency. Decisions below cover the
+service, init, metadata and private dependencies together.
+
+| HAL | Installed provider and evidence |
+| --- | --- |
+| Thermal | RETEU V1, original binary/RC/fragment, engine and configs. The stock ELF has Motorola skin temperature inputs and an event monitor; the CAF V3 Volcano tables do not establish equivalence. Marvel excludes only the alternate thermal HAL/fuzzer Blueprint via the existing product source-root filter, not the shared thermal interface or land. |
+| USB port | RETEU V1 binary, RC, fragment and the OEM ConfigFS setup. The alternate V3 source uses different sysfs/init controls. No change to USB Gadget selection or standard recovery. |
+| Memtrack | CAF source V1, whose original service path, init bytes and VINTF bytes match the OEM inputs. Both implementations use the same three KGSL proc accounting paths and stable interface, with no RETEU-only shared dependencies. |
+| NFC | RETEU V1 binary and private NXP library, exact stock init contents and both NFC interfaces. The stock service is property-started after SKU/firmware config selection; the source service's early init is different. Preserve the stock eSE HIDL library in existing embedded ODM: the public NFC AIDL hashes match, but the stock eSE HIDL hash chain differs from source. |
+| Power | RETEU V4 binary, unchanged init and settings. The unselected source alternative registers V7 under the same Binder instance; its XML must not describe the V4 stock service. |
+| Tetheroffload | RETEU ipacm/diag, configs, RC, V1 XML and private `liboffloadhal`/`libipanat` cohort. `ipacm` uses private C++ interfaces and the shipped IPA kernel UAPI. The supported Qualcomm BoardConfig opt-out avoids exporting the competing source copy rules. Configs match source byte-for-byte; stock diag init already creates the IPA data directory. |
+| Vibrator | RETEU V2 service, original RC and its stock impl/effect/offload ELFs. The source V2 contract alone does not preserve AAC/RichTap and AwInic/TikTap behavior or the Motorola calibration init. |
+| QSPA | Core Utils source service, RC/VINTF and frozen V1 interface (same service, init directives, sysfs inputs and V1 hash). Keep RETEU QSPA boot flags, nested NAV fragment, disabled RC and unrelated QSPM/QCC. |
+
+A preferred ELF can suppress the corresponding source ELF install without
+suppressing generated source RC/VINTF recipes. For stock USB, NFC and
+Vibrator, the stock RC bytes get dedicated `.reteu.rc` destinations; the
+unchanged stock XML is consumed by the base and Volcano assembled manifests.
+Stock Power is also an assembled-manifest input, not a second `power.xml`
+recipe. Unselected source recipes may thus remain in the graph without being
+installed; check the selected graph to confirm there is only one provider.
+Only the seven verified, exact frozen AIDL versions switch to the existing
+source **vendor** stub variants; their system and host variants remain
+untouched. No blob bytes, model/SKU triggers or global sources change.
+
+The nine GNSS duplicates keep the existing RETEU copy set. Six donor inputs
+are identical, whereas Izat/LOWI/QSAP inputs differ in agent/RTT behavior or
+seccomp policy. The generated compliance notice keeps its canonical path;
+the original stock notice is still installed under `NOTICE.reteu.xml.gz`.
+
 ## Verification and limits
 
 Validated the effective copy sources and paths, same-path prebuilt inputs,

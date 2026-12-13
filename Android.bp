@@ -117,7 +117,6 @@ prebuilt_etc {
         "proprietary/vendor/etc/vintf/manifest/android.hardware.secure_element.xml",
         "proprietary/vendor/etc/vintf/manifest/android.hardware.security.keymint-service-qti.xml",
         "proprietary/vendor/etc/vintf/manifest/android.hardware.thermal-service.qti.xml",
-        "proprietary/vendor/etc/vintf/manifest/android.hardware.usb-service.qti.xml",
         "proprietary/vendor/etc/vintf/manifest/atfwd-saidl.xml",
         "proprietary/vendor/etc/vintf/manifest/bttpi-saidl.xml",
         "proprietary/vendor/etc/vintf/manifest/c2_manifest_vendor_audio.xml",
@@ -136,7 +135,6 @@ prebuilt_etc {
         "proprietary/vendor/etc/vintf/manifest/manifest_identity_credential.xml",
         "proprietary/vendor/etc/vintf/manifest/manifest_non_qmaa.xml",
         "proprietary/vendor/etc/vintf/manifest/manifest_non_qmaa_extn.xml",
-        "proprietary/vendor/etc/vintf/manifest/memtrack_qti.xml",
         "proprietary/vendor/etc/vintf/manifest/motorola.hardware.fdr.service.xml",
         "proprietary/vendor/etc/vintf/manifest/motorola.hardware.haptic.xml",
         "proprietary/vendor/etc/vintf/manifest/motorola.hardware.health.service.xml",
@@ -145,8 +143,6 @@ prebuilt_etc {
         "proprietary/vendor/etc/vintf/manifest/motorola.hardware.rpmb.service.xml",
         "proprietary/vendor/etc/vintf/manifest/motorola.hardware.sensorext.service.xml",
         "proprietary/vendor/etc/vintf/manifest/mwqem-saidl.xml",
-        "proprietary/vendor/etc/vintf/manifest/nfc-service-nxp.xml",
-        "proprietary/vendor/etc/vintf/manifest/power.xml",
         "proprietary/vendor/etc/vintf/manifest/qcrilhook-saidl.xml",
         "proprietary/vendor/etc/vintf/manifest/qesdk-manager.xml",
         "proprietary/vendor/etc/vintf/manifest/qms-saidl.xml",
@@ -182,12 +178,10 @@ prebuilt_etc {
         "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.soter-service.xml",
         "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.tetheroffload.service.xml",
         "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.trustedui-aidl-service.xml",
-        "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.vibrator.service.xml",
         "proprietary/vendor/etc/vintf/manifest/vendor.qti.hardware.wifidisplaysession-service.xml",
         "proprietary/vendor/etc/vintf/manifest/vendor.qti.ims.factoryaidlservice.xml",
         "proprietary/vendor/etc/vintf/manifest/vendor.qti.memory.pasrmanager-service.xml",
         "proprietary/vendor/etc/vintf/manifest/vendor.qti.qccvndhal_aidl-service.xml",
-        "proprietary/vendor/etc/vintf/manifest/vendor.qti.qspa-service.xml",
         "proprietary/vendor/etc/vintf/manifest/vendor.qti.qspmhal-service.xml",
         "proprietary/vendor/etc/vintf/manifest/vendor.zuialarm.hardware.alarm@1.0-service.xml",
     ],
@@ -770,6 +764,83 @@ cc_prebuilt_library_shared {
     required: ["libqti_vndfwk_detect_vendor"],
     srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
         true: ["proprietary/vendor/lib64/libvndfwk_detect_jni.qti_vendor.so"],
+        default: [],
+    }),
+}
+
+// Match the normal-mode vendor-only source variant, keeping the RETEU private
+// implementations and service ELFs together. Their original RC files are
+// installed by marvel-vendor.mk; source RC/VINTF recipes can still be emitted.
+
+cc_prebuilt_binary {
+    name: "android.hardware.usb-service.qti",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "hw",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/bin/hw/android.hardware.usb-service.qti"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_binary {
+    name: "android.hardware.nfc-service.nxp",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "hw",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/bin/hw/android.hardware.nfc-service.nxp"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_binary {
+    name: "vendor.qti.hardware.vibrator.service",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "hw",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/bin/hw/vendor.qti.hardware.vibrator.service"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "nfc_nci_nxp_snxxx",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/nfc_nci_nxp_snxxx.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.vibrator.impl",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/vendor.qti.hardware.vibrator.impl.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "libqtivibratoreffect",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/libqtivibratoreffect.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "libqtivibratoreffectoffload",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/libqtivibratoreffectoffload.so"],
         default: [],
     }),
 }
