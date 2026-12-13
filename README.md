@@ -223,3 +223,31 @@ recovery, both DLKM images, EROFS geometry, and preserved APEX/APK bytes and
 signatures. Physical SKU, FBE/KeyMint/StrongBox, modem/IMS, display, camera,
 audio, fingerprint, sensors, power management and recovery USB/fastbootd
 remain hardware validation gates.
+
+## Evaluated Make copy ownership
+
+The supplied 2,982 CopyFiles entries match the saved Soong variables in
+order. Make's first-destination rule leaves 2,979 winners. The older
+RETEU handheld permissions copy is byte-identical to the already winning
+framework XML and is now omitted; framework material Pyxis and the
+non-48-kHz Effect_Tick remain the winning ROM audio copies, unchanged.
+
+Keep the Motorola RKP client as the preferred Marvel-only vendor binary
+at the original `rkp_factory_extraction_tool64` path. Its factory script
+uses Motorola's arguments and keeps its original init/KeyMint/Widevine
+providers. Keep the stock v300 Keystore feature XML's bytes in the same
+permissions directory under a RETEU basename. SystemConfig reads it by
+directory and does not depend on the old basename. Do not select the
+alternate nonsecure KeyMint APEX or its v500 feature.
+
+Select the two ROM vendor charging images by their concrete modules:
+the installed PNG bytes match RETEU, and the charger/init selection is
+unchanged. Retain the source vendor libraries for the ROM dumpsys and
+filesystem tools. The removed ROM-alternate binderdebug blob only had
+the uninstalled RETEU dumpsys as a direct stock consumer; com_fastbootd
+needs the libsparse SONAME but imports no symbols from that library and
+has no dynamic-symbol lookup. The RETEU blobs remain in the source tree.
+
+This is not a blanket resolution of generated-versus-copy collisions.
+Keep the remaining stock and source ABI choices unchanged pending
+provider validation; see the paired device-draft notes.

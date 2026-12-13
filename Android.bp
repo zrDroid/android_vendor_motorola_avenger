@@ -844,3 +844,16 @@ cc_prebuilt_library_shared {
         default: [],
     }),
 }
+
+// The factory script calls this exact 64-bit path with Motorola arguments.
+// Keep the RETEU tool, not the differently configured AOSP executable.
+cc_prebuilt_binary {
+    name: "rkp_factory_extraction_tool",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    stem: "rkp_factory_extraction_tool64",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/bin/rkp_factory_extraction_tool64"],
+        default: [],
+    }),
+}
