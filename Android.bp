@@ -857,3 +857,195 @@ cc_prebuilt_binary {
         default: [],
     }),
 }
+
+// RETEU's selected HIDL audio service and sensors multi-HAL load these
+// vendor-only implementations and audio fallback chain by filename.
+// Keep the original loader entry points, bytes, SONAMEs and hw paths.
+// Keep the RETEU AGM/tinycompress pair (including its plugin behavior)
+// and the stock SG writer. The writer and ROM reader use the source SG API.
+cc_prebuilt_library_shared {
+    name: "android.hardware.audio@7.1-impl",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "hw",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/hw/android.hardware.audio@7.1-impl.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "android.hardware.audio.effect@7.0-impl",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "hw",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/hw/android.hardware.audio.effect@7.0-impl.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "audio.usb.default",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "hw",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/hw/audio.usb.default.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "audio.r_submix.default",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "hw",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/hw/audio.r_submix.default.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "sensors.dynamic_sensor_hal",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "hw",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/hw/sensors.dynamic_sensor_hal.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "android.hardware.audio@4.0-impl",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "hw",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/hw/android.hardware.audio@4.0-impl.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "android.hardware.audio@5.0-impl",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "hw",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/hw/android.hardware.audio@5.0-impl.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "android.hardware.audio@6.0-impl",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "hw",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/hw/android.hardware.audio@6.0-impl.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "android.hardware.audio@7.0-impl",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "hw",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/hw/android.hardware.audio@7.0-impl.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "android.hardware.audio.effect@4.0-impl",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "hw",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/hw/android.hardware.audio.effect@4.0-impl.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "android.hardware.audio.effect@5.0-impl",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "hw",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/hw/android.hardware.audio.effect@5.0-impl.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "android.hardware.audio.effect@6.0-impl",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "hw",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/hw/android.hardware.audio.effect@6.0-impl.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "android.hardware.soundtrigger@2.2-impl",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "hw",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/hw/android.hardware.soundtrigger@2.2-impl.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "android.hardware.soundtrigger@2.3-impl",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    relative_install_path: "hw",
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/hw/android.hardware.soundtrigger@2.3-impl.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_binary {
+    name: "cplay",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    prefer: true,
+    shared_libs: ["libtinycompress"],
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/bin/cplay"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_library_shared {
+    name: "libtinycompress",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/libtinycompress.so"],
+        default: [],
+    }),
+}
+
+cc_prebuilt_binary {
+    name: "sg_write_buffer",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    prefer: true,
+    shared_libs: ["libsgutils2"],
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/bin/sg_write_buffer"],
+        default: [],
+    }),
+}
+

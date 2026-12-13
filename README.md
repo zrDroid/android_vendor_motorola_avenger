@@ -251,3 +251,48 @@ has no dynamic-symbol lookup. The RETEU blobs remain in the source tree.
 This is not a blanket resolution of generated-versus-copy collisions.
 Keep the remaining stock and source ABI choices unchanged pending
 provider validation; see the paired device-draft notes.
+
+## Residual native provider checks
+
+Twenty-one more previously duplicated native paths have one intended owner.
+These are ABI-evidenced product choices, not a bulk generated-interface
+replacement. Raw RETEU archives stay intact.
+
+- **RETEU, exact bytes and path:** the existing Audio HAL configuration
+  and service use Audio Core 7.1, Audio Effects 7.0, USB audio and remote
+  submix. The selected Sensors Multi-HAL config loads the RETEU dynamic
+  sensor module, which exports the expected Sensors 2.1 sub-HAL entry
+  point. Retain the nine named audio core/effects/SoundTrigger fallback modules
+  as well, without changing the order or manifest. Select these hardware
+  implementations only as gated same-name vendor prebuilts.
+  Host/system variants are not replaced; the current source counterparts
+  install to the same vendor-only `lib64/hw` paths. No private companion
+  ABI (HIDL transport, audio utils, HID parser, etc.) is assumed equivalent.
+- **RETEU cplay and libtinycompress:** keep the vendor-only pair and the
+  actual AGM plugin behavior. The old graph has only source cplay as a
+  reverse install dependency of the source library; cplay itself is now
+  the RETEU provider. The stock library loads RETEU sndcardparser by name.
+  Keep all AGM/config dependencies and verify that the fresh graph has no
+  additional compile-time consumer of the source library's private headers.
+- **RETEU sg_write_buffer plus source libsgutils2:** preserve the writer
+  byte-for-byte, select the matching vendor implementation of the source
+  SG C API (used also by the source reader). All 12 unversioned stock
+  imports are exported by the pinned Android 17 r1 source in a standalone
+  host compilation. The pinned writer source and stock ELF have the same
+  utility version. Do not select the reader if it was not needed elsewhere.
+  No SCSI/UFS write operation is part of verification.
+- **Source libasyncio.vendor, libjson and libsuspend.vendor:** the source
+  AIO library supplies all four C imports of RETEU com_fastbootd, with
+  the same kernel AIO argument/struct layout seen in the stock ELF.
+  Source json-c and RETEU are 0.12.99; the compiled source exports the
+  same 100 symbols, including all six used by the stock pd-mapper group.
+  RETEU memtest_mode names libsuspend in DT_NEEDED but imports no symbols
+  from it, does not look it up dynamically, and the stock library has no
+  initializer to preserve. Keep the existing source vendor variant as
+  the SONAME provider, without changing any system/host/recovery variants.
+
+The standalone symbol checks do not replace evidence from the current
+Android ARM64 graph and emitted ELFs. The final gate is one selected
+installer for each path, exact bytes for retained stock paths, and no
+change to land's providers. Prior Bluetooth, graphics, Widevine,
+KeyMint, radio and RETEU firmware choices are unchanged.
