@@ -296,3 +296,7 @@ Android ARM64 graph and emitted ELFs. The final gate is one selected
 installer for each path, exact bytes for retained stock paths, and no
 change to land's providers. Prior Bluetooth, graphics, Widevine,
 KeyMint, radio and RETEU firmware choices are unchanged.
+
+## Source-owned display interface follow-up
+
+The active vendor Makefile now selects 39 additional generated QTI display interface vendor variants. Matching available interface hashes and versioned imports were checked against the actual RETEU ARM64 ELFs and the LineageOS interface projects selected by crDroid's manifest. Composer3 V1 (different imported Composer3 version), HIDL composer 1.0 and mapper 2.0 remain unresolved. Stock display implementations and helpers remain unchanged. The source-owned total is 146; the raw copy list contains 2,309 rules, with 100 projected unresolved paths from the December 14 graph. No complete generated graph or runtime test is claimed. The device's existing setup-makefiles.py now stages the native extract-utils output directly from the retained blob directory without replacing active packaging.
