@@ -1224,3 +1224,29 @@ cc_prebuilt_library_shared {
         "libdl",
     ],
 }
+
+// Four stock camera ELFs require allocator V1 and V2 simultaneously.
+// Keep the original V1 ELF and SONAME distinct from the generated V2 interface.
+cc_prebuilt_library_shared {
+    name: "android.hardware.graphics.allocator-V1-ndk_marvel_compat",
+    owner: "motorola",
+    stem: "android.hardware.graphics.allocator-V1-ndk",
+    enabled: marvel_reteu_enabled,
+    device_specific: true,
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/android.hardware.graphics.allocator-V1-ndk.so"],
+        default: [],
+    }),
+    shared_libs: [
+        "libbinder_ndk",
+        "android.hardware.common-V2-ndk",
+        "libc++",
+        "libc",
+        "libm",
+        "libdl",
+    ],
+}
