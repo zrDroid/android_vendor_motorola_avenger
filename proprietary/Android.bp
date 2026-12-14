@@ -15721,7 +15721,7 @@ cc_prebuilt_library_shared {
                 "android.hardware.security.rkp-V3-ndk",
                 "android.hardware.security.secureclock-V1-ndk",
                 "android.hardware.security.sharedsecret-V1-ndk",
-                "lib_android_keymaster_keymint_utils",
+                "lib_android_keymaster_keymint_utils_marvel_compat",
                 "libbase",
                 "libbinder",
                 "libcppbor_external",
@@ -35923,7 +35923,7 @@ cc_prebuilt_binary {
             shared_libs: [
                 "android.hardware.security.rkp-V3-ndk",
                 "android.hardware.security.sharedsecret-V1-ndk",
-                "lib_android_keymaster_keymint_utils",
+                "lib_android_keymaster_keymint_utils_marvel_compat",
                 "android.se.omapi-V1-ndk",
                 "libbase",
                 "libbinder_ndk",
