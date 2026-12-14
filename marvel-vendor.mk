@@ -4,6 +4,119 @@
 
 $(call soong_config_set_bool,marvel,use_reteu_prebuilts,true)
 
+# Public generated interfaces belong to Android, not the RETEU extraction.
+# Exact frozen AIDL / HIDL versions; select the existing vendor variants.
+# Keep private OEM implementations and their ABI-specific helpers separate.
+PRODUCT_PACKAGES += \
+    android.automotive.watchdog-V2-ndk.vendor \
+    android.frameworks.sensorservice-V1-ndk.vendor \
+    android.frameworks.sensorservice@1.0.vendor \
+    android.hardware.audio.common-V1-ndk.vendor \
+    android.hardware.audio.common@4.0.vendor \
+    android.hardware.audio.common@5.0.vendor \
+    android.hardware.audio.common@6.0.vendor \
+    android.hardware.audio.common@7.0.vendor \
+    android.hardware.audio.effect@2.0.vendor \
+    android.hardware.audio.effect@4.0.vendor \
+    android.hardware.audio.effect@5.0.vendor \
+    android.hardware.audio.effect@6.0.vendor \
+    android.hardware.audio.effect@7.0.vendor \
+    android.hardware.audio@2.0.vendor \
+    android.hardware.audio@4.0.vendor \
+    android.hardware.audio@5.0.vendor \
+    android.hardware.audio@6.0.vendor \
+    android.hardware.audio@7.0.vendor \
+    android.hardware.audio@7.1.vendor \
+    android.hardware.authsecret@1.0.vendor \
+    android.hardware.automotive.vehicle@2.0.vendor \
+    android.hardware.biometrics.common-V3-ndk.vendor \
+    android.hardware.biometrics.face-V3-ndk.vendor \
+    android.hardware.biometrics.fingerprint-V3-ndk.vendor \
+    android.hardware.bluetooth.audio-V3-ndk.vendor \
+    android.hardware.bluetooth.audio@2.0.vendor \
+    android.hardware.bluetooth.audio@2.1.vendor \
+    android.hardware.bluetooth@1.0.vendor \
+    android.hardware.bluetooth@1.1.vendor \
+    android.hardware.camera.common-V1-ndk.vendor \
+    android.hardware.camera.device-V2-ndk.vendor \
+    android.hardware.camera.metadata-V2-ndk.vendor \
+    android.hardware.camera.provider-V2-ndk.vendor \
+    android.hardware.cas-V1-ndk.vendor \
+    android.hardware.drm-V1-ndk.vendor \
+    android.hardware.gatekeeper-V1-ndk.vendor \
+    android.hardware.gatekeeper@1.0.vendor \
+    android.hardware.gnss-V3-ndk.vendor \
+    android.hardware.graphics.allocator-V1-ndk.vendor \
+    android.hardware.graphics.composer3-V2-ndk.vendor \
+    android.hardware.graphics.composer@2.1.vendor \
+    android.hardware.graphics.composer@2.2.vendor \
+    android.hardware.graphics.composer@2.3.vendor \
+    android.hardware.health-V1-ndk.vendor \
+    android.hardware.health-V2-ndk.vendor \
+    android.hardware.health-V3-ndk.vendor \
+    android.hardware.health@1.0.vendor \
+    android.hardware.health@2.0.vendor \
+    android.hardware.health@2.1.vendor \
+    android.hardware.identity-V5-ndk.vendor \
+    android.hardware.keymaster-V3-ndk.vendor \
+    android.hardware.keymaster-V4-ndk.vendor \
+    android.hardware.keymaster@3.0.vendor \
+    android.hardware.keymaster@4.0.vendor \
+    android.hardware.keymaster@4.1.vendor \
+    android.hardware.light-V2-ndk.vendor \
+    android.hardware.media.bufferpool2-V1-ndk.vendor \
+    android.hardware.media.c2@1.0.vendor \
+    android.hardware.media.c2@1.1.vendor \
+    android.hardware.media.c2@1.2.vendor \
+    android.hardware.power@1.0.vendor \
+    android.hardware.power@1.1.vendor \
+    android.hardware.power@1.2.vendor \
+    android.hardware.radio-V2-ndk.vendor \
+    android.hardware.radio.config-V2-ndk.vendor \
+    android.hardware.radio.data-V2-ndk.vendor \
+    android.hardware.radio.messaging-V2-ndk.vendor \
+    android.hardware.radio.modem-V2-ndk.vendor \
+    android.hardware.radio.network-V2-ndk.vendor \
+    android.hardware.radio.sap-V1-ndk.vendor \
+    android.hardware.radio.sim-V2-ndk.vendor \
+    android.hardware.radio.voice-V2-ndk.vendor \
+    android.hardware.radio@1.0.vendor \
+    android.hardware.radio@1.1.vendor \
+    android.hardware.radio@1.2.vendor \
+    android.hardware.radio@1.3.vendor \
+    android.hardware.radio@1.4.vendor \
+    android.hardware.radio@1.5.vendor \
+    android.hardware.radio@1.6.vendor \
+    android.hardware.secure_element-V1-ndk.vendor \
+    android.hardware.secure_element@1.0.vendor \
+    android.hardware.security.keymint-V1-ndk.vendor \
+    android.hardware.security.keymint-V2-ndk.vendor \
+    android.hardware.security.keymint-V3-ndk.vendor \
+    android.hardware.security.rkp-V3-ndk.vendor \
+    android.hardware.security.secureclock-V1-ndk.vendor \
+    android.hardware.security.sharedsecret-V1-ndk.vendor \
+    android.hardware.sensors-V2-ndk.vendor \
+    android.hardware.sensors@1.0.vendor \
+    android.hardware.sensors@2.0.vendor \
+    android.hardware.sensors@2.1.vendor \
+    android.hardware.soundtrigger@2.1.vendor \
+    android.hardware.soundtrigger@2.2.vendor \
+    android.hardware.soundtrigger@2.3.vendor \
+    android.hardware.thermal@1.0.vendor \
+    android.hardware.thermal@2.0.vendor \
+    android.hardware.weaver-V2-ndk.vendor \
+    android.hardware.wifi-V1-ndk.vendor \
+    android.hardware.wifi.hostapd-V1-ndk.vendor \
+    android.hardware.wifi.supplicant-V1-ndk.vendor \
+    android.hardware.wifi.supplicant-V2-ndk.vendor \
+    android.hidl.allocator@1.0.vendor \
+    android.media.audio.common.types-V2-ndk.vendor \
+    android.se.omapi-V1-ndk.vendor \
+    android.system.keystore2-V1-ndk.vendor \
+    android.system.net.netd-V1-ndk.vendor \
+    android.system.wifi.keystore@1.0.vendor
+
+
 # RETEU providers with same-path ROM alternatives.
 PRODUCT_PACKAGES += \
     android.hardware.audio.service \
@@ -1288,137 +1401,30 @@ PRODUCT_COPY_FILES += \
     vendor/motorola/marvel/proprietary/vendor/lib/rfsa/adsp/libmlawbpostproc_dsp_skel.so:$(TARGET_COPY_OUT_VENDOR)/lib/rfsa/adsp/libmlawbpostproc_dsp_skel.so \
     vendor/motorola/marvel/proprietary/vendor/lib/soundfx/libbc360.so:$(TARGET_COPY_OUT_VENDOR)/lib/soundfx/libbc360.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/aidl_hdcp_interface-V1-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/aidl_hdcp_interface-V1-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.automotive.watchdog-V2-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.automotive.watchdog-V2-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.frameworks.sensorservice-V1-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.frameworks.sensorservice-V1-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.frameworks.sensorservice@1.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.frameworks.sensorservice@1.0.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.audio.common-V1-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.audio.common-V1-ndk.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.audio.common-util.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.audio.common-util.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.audio.common@2.0-util.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.audio.common@2.0-util.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.audio.common@4.0-util.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.audio.common@4.0-util.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.audio.common@4.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.audio.common@4.0.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.audio.common@5.0-util.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.audio.common@5.0-util.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.audio.common@5.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.audio.common@5.0.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.audio.common@6.0-util.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.audio.common@6.0-util.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.audio.common@6.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.audio.common@6.0.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.audio.common@7.0-enums.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.audio.common@7.0-enums.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.audio.common@7.0-util.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.audio.common@7.0-util.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.audio.common@7.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.audio.common@7.0.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.audio.common@7.1-enums.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.audio.common@7.1-enums.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.audio.common@7.1-util.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.audio.common@7.1-util.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.audio.effect@2.0-util.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.audio.effect@2.0-util.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.audio.effect@2.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.audio.effect@2.0.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.audio.effect@4.0-util.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.audio.effect@4.0-util.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.audio.effect@4.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.audio.effect@4.0.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.audio.effect@5.0-util.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.audio.effect@5.0-util.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.audio.effect@5.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.audio.effect@5.0.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.audio.effect@6.0-util.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.audio.effect@6.0-util.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.audio.effect@6.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.audio.effect@6.0.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.audio.effect@7.0-util.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.audio.effect@7.0-util.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.audio.effect@7.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.audio.effect@7.0.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.audio@2.0-util.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.audio@2.0-util.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.audio@2.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.audio@2.0.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.audio@4.0-util.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.audio@4.0-util.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.audio@4.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.audio@4.0.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.audio@5.0-util.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.audio@5.0-util.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.audio@5.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.audio@5.0.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.audio@6.0-util.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.audio@6.0-util.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.audio@6.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.audio@6.0.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.audio@7.0-util.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.audio@7.0-util.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.audio@7.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.audio@7.0.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.audio@7.1-util.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.audio@7.1-util.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.audio@7.1.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.audio@7.1.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.authsecret@1.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.authsecret@1.0.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.automotive.vehicle@2.0-manager-lib.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.automotive.vehicle@2.0-manager-lib.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.automotive.vehicle@2.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.automotive.vehicle@2.0.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.biometrics.common-V3-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.biometrics.common-V3-ndk.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.biometrics.common.thread.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.biometrics.common.thread.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.biometrics.common.util.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.biometrics.common.util.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.biometrics.face-V3-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.biometrics.face-V3-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.biometrics.fingerprint-V3-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.biometrics.fingerprint-V3-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.bluetooth.audio-V3-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.bluetooth.audio-V3-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.bluetooth.audio@2.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.bluetooth.audio@2.0.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.bluetooth.audio@2.1.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.bluetooth.audio@2.1.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.bluetooth@1.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.bluetooth@1.0.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.bluetooth@1.1.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.bluetooth@1.1.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.camera.common-V1-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.camera.common-V1-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.camera.device-V2-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.camera.device-V2-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.camera.metadata-V2-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.camera.metadata-V2-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.camera.provider-V2-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.camera.provider-V2-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.cas-V1-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.cas-V1-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.drm-V1-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.drm-V1-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.gatekeeper-V1-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.gatekeeper-V1-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.gatekeeper@1.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.gatekeeper@1.0.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.gnss-V3-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.gnss-V3-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.graphics.allocator-V1-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.graphics.allocator-V1-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.graphics.composer3-V2-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.graphics.composer3-V2-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.graphics.composer@2.1.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.graphics.composer@2.1.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.graphics.composer@2.2.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.graphics.composer@2.2.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.graphics.composer@2.3.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.graphics.composer@2.3.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.health-V1-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.health-V1-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.health-V2-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.health-V2-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.health-V3-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.health-V3-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.health@1.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.health@1.0.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.health@2.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.health@2.0.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.health@2.1.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.health@2.1.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.identity-V5-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.identity-V5-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.keymaster-V3-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.keymaster-V3-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.keymaster-V4-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.keymaster-V4-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.keymaster@3.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.keymaster@3.0.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.keymaster@4.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.keymaster@4.0.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.keymaster@4.1.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.keymaster@4.1.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.light-V2-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.light-V2-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.media.bufferpool2-V1-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.media.bufferpool2-V1-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.media.c2@1.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.media.c2@1.0.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.media.c2@1.1.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.media.c2@1.1.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.media.c2@1.2.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.media.c2@1.2.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.power@1.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.power@1.0.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.power@1.1.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.power@1.1.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.power@1.2.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.power@1.2.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.radio-V2-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.radio-V2-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.radio.config-V2-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.radio.config-V2-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.radio.data-V2-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.radio.data-V2-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.radio.messaging-V2-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.radio.messaging-V2-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.radio.modem-V2-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.radio.modem-V2-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.radio.network-V2-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.radio.network-V2-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.radio.sap-V1-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.radio.sap-V1-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.radio.sim-V2-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.radio.sim-V2-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.radio.voice-V2-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.radio.voice-V2-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.radio@1.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.radio@1.0.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.radio@1.1.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.radio@1.1.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.radio@1.2.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.radio@1.2.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.radio@1.3.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.radio@1.3.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.radio@1.4.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.radio@1.4.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.radio@1.5.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.radio@1.5.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.radio@1.6.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.radio@1.6.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.secure_element-V1-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.secure_element-V1-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.secure_element@1.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.secure_element@1.0.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.security.keymint-V1-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.security.keymint-V1-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.security.keymint-V2-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.security.keymint-V2-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.security.keymint-V3-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.security.keymint-V3-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.security.rkp-V3-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.security.rkp-V3-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.security.secureclock-V1-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.security.secureclock-V1-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.security.sharedsecret-V1-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.security.sharedsecret-V1-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.sensors-V2-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.sensors-V2-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.sensors@1.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.sensors@1.0.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.sensors@2.0-ScopedWakelock.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.sensors@2.0-ScopedWakelock.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.sensors@2.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.sensors@2.0.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.sensors@2.1.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.sensors@2.1.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.soundtrigger@2.1.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.soundtrigger@2.1.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.soundtrigger@2.2.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.soundtrigger@2.2.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.soundtrigger@2.3.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.soundtrigger@2.3.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.thermal@1.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.thermal@1.0.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.thermal@2.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.thermal@2.0.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.weaver-V2-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.weaver-V2-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.wifi-V1-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.wifi-V1-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.wifi.hostapd-V1-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.wifi.hostapd-V1-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.wifi.supplicant-V1-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.wifi.supplicant-V1-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hardware.wifi.supplicant-V2-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hardware.wifi.supplicant-V2-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.hidl.allocator@1.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.hidl.allocator@1.0.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.media.audio.common.types-V2-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.media.audio.common.types-V2-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.se.omapi-V1-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.se.omapi-V1-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.system.keystore2-V1-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.system.keystore2-V1-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.system.net.netd-V1-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.system.net.netd-V1-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/android.system.wifi.keystore@1.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/android.system.wifi.keystore@1.0.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/bm4d68v02s12n52.bin:$(TARGET_COPY_OUT_VENDOR)/lib64/bm4d68v02s12n52.bin \
     vendor/motorola/marvel/proprietary/vendor/lib64/bm4d68v02s12n53.bin:$(TARGET_COPY_OUT_VENDOR)/lib64/bm4d68v02s12n53.bin \
     vendor/motorola/marvel/proprietary/vendor/lib64/bm4d68v02s12n63.bin:$(TARGET_COPY_OUT_VENDOR)/lib64/bm4d68v02s12n63.bin \
