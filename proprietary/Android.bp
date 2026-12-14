@@ -35528,7 +35528,7 @@ cc_prebuilt_binary {
                 "libbinder_ndk",
                 "android.hardware.biometrics.face-V3-ndk",
                 "android.hardware.biometrics.common-V3-ndk",
-                "android.hardware.biometrics.common.util",
+                "android.hardware.biometrics.common.oem3",
                 "libcutils",
                 "libhidlbase",
                 "libutils",
@@ -35607,7 +35607,7 @@ cc_prebuilt_binary {
                 "android.hardware.biometrics.fingerprint-V3-ndk",
                 "android.hardware.biometrics.common-V3-ndk",
                 "android.hardware.biometrics.common.thread",
-                "android.hardware.biometrics.common.util",
+                "android.hardware.biometrics.common.oem3",
                 "libhardware",
                 "liblog",
                 "libutils",
@@ -40990,5 +40990,30 @@ cc_prebuilt_binary {
     strip: {
         none: true,
     },
+    soc_specific: true,
+}
+
+// RETEU's cancellation helper uses biometrics Common V3; Android 17 uses V4.
+// A distinct SONAME keeps the OEM services and source clients on their own ABI.
+cc_prebuilt_library_shared {
+    name: "android.hardware.biometrics.common.oem3",
+    owner: "motorola",
+    enabled: marvel_native_enabled,
+    target: {
+        android_arm64: {
+            srcs: ["vendor/lib64/android.hardware.biometrics.common.oem3.so"],
+            shared_libs: [
+                "libbase",
+                "libbinder_ndk",
+                "android.hardware.biometrics.common-V3-ndk",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
+    },
+    compile_multilib: "64",
+    strip: { none: true },
     soc_specific: true,
 }

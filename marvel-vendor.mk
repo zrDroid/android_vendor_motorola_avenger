@@ -188,6 +188,7 @@ PRODUCT_PACKAGES += \
     android.hardware.audio@7.1-util.vendor \
     android.hardware.automotive.vehicle@2.0-manager-lib \
     android.hardware.biometrics.common.thread.vendor \
+    android.hardware.biometrics.common.oem3 \
     android.hardware.biometrics.common.util.vendor \
     android.hardware.renderscript@1.0-impl \
     android.hardware.sensors@2.0-ScopedWakelock.vendor \
