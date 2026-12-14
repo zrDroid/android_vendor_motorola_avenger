@@ -46,7 +46,7 @@ PRODUCT_PACKAGES += \
     android.hardware.gatekeeper-V1-ndk.vendor \
     android.hardware.gatekeeper@1.0.vendor \
     android.hardware.gnss-V3-ndk.vendor \
-    android.hardware.graphics.allocator-V1-ndk.vendor \
+    android.hardware.graphics.allocator-V1-ndk_marvel_compat \
     android.hardware.graphics.composer3-V2-ndk.vendor \
     android.hardware.graphics.composer@2.1.vendor \
     android.hardware.graphics.composer@2.2.vendor \
