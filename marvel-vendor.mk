@@ -261,6 +261,13 @@ PRODUCT_PACKAGES += \
     vendor.qti.hardware.wifi.supplicant-V1-ndk.vendor \
     vulkan.pastel
 
+# Explicit RETEU compatibility modules; source variants remain available.
+PRODUCT_PACKAGES += \
+    vendor.qti.hardware.display.composer3-V1-ndk_marvel_compat \
+    vendor.qti.hardware.display.composer@1.0_marvel_compat \
+    vendor.qti.hardware.display.mapper@2.0_marvel_compat \
+    libtensorflowlite_c_marvel_compat
+
 # RETEU providers with same-path ROM alternatives.
 PRODUCT_PACKAGES += \
     android.hardware.audio.service \
@@ -2184,7 +2191,6 @@ PRODUCT_COPY_FILES += \
     vendor/motorola/marvel/proprietary/vendor/lib64/libtaautoload.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libtaautoload.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/libtcmd_diag.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libtcmd_diag.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/libtensorflowlite.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libtensorflowlite.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/libtensorflowlite_c.so:$(TARGET_COPY_OUT_ODM)/lib64/libtensorflowlite_c.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/libtestutils.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libtestutils.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/libtextclassifier_hash_vendor.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libtextclassifier_hash_vendor.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/libtfestriping.so:$(TARGET_COPY_OUT_VENDOR)/lib64/libtfestriping.so \
@@ -2343,9 +2349,6 @@ PRODUCT_COPY_FILES += \
     vendor/motorola/marvel/proprietary/vendor/lib64/vendor.qti.hardware.data.lce@1.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.qti.hardware.data.lce@1.0.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/vendor.qti.hardware.data.lceaidlservice-V1-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.qti.hardware.data.lceaidlservice-V1-ndk.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/vendor.qti.hardware.data.qmiaidlservice-V1-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.qti.hardware.data.qmiaidlservice-V1-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/vendor.qti.hardware.display.composer3-V1-ndk.so:$(TARGET_COPY_OUT_ODM)/lib64/vendor.qti.hardware.display.composer3-V1-ndk.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/vendor.qti.hardware.display.composer@1.0.so:$(TARGET_COPY_OUT_ODM)/lib64/vendor.qti.hardware.display.composer@1.0.so \
-    vendor/motorola/marvel/proprietary/vendor/lib64/vendor.qti.hardware.display.mapper@2.0.so:$(TARGET_COPY_OUT_ODM)/lib64/vendor.qti.hardware.display.mapper@2.0.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/vendor.qti.hardware.dpmaidlservice-V1-ndk.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.qti.hardware.dpmaidlservice-V1-ndk.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/vendor.qti.hardware.dpmservice@1.0.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.qti.hardware.dpmservice@1.0.so \
     vendor/motorola/marvel/proprietary/vendor/lib64/vendor.qti.hardware.dpmservice@1.1.so:$(TARGET_COPY_OUT_VENDOR)/lib64/vendor.qti.hardware.dpmservice@1.1.so \
