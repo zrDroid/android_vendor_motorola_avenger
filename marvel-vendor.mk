@@ -194,7 +194,7 @@ PRODUCT_PACKAGES += \
     android.hardware.sensors@2.0-ScopedWakelock.vendor \
     com.dsi.ant@1.0.vendor \
     com.motorola.hardware.biometric.fingerprint-V2-ndk.vendor \
-    lib_android_keymaster_keymint_utils.vendor \
+    lib_android_keymaster_keymint_utils_marvel_compat \
     libalsautils.vendor \
     libandroid_runtime_lazy.vendor \
     libavservices_minijail.vendor \
