@@ -216,7 +216,7 @@ PRODUCT_PACKAGES += \
     libhwbinder.vendor \
     libkeymaster_messages.vendor \
     libkeymaster_portable.vendor \
-    libkeymint.vendor \
+    libkeymint_marvel_compat \
     libkeystore-engine-wifi-hidl.vendor \
     libkeystore-wifi-hidl \
     libmediautils_vendor.vendor \
