@@ -25098,7 +25098,7 @@ cc_prebuilt_library_shared {
                 "libqmi_cci",
                 "libqmiservices_ext",
                 "libbase",
-                "libkeymint",
+                "libkeymint_marvel_compat",
                 "libbinder_ndk",
                 "libcppbor_external",
                 "android.hardware.security.keymint-V3-ndk",
