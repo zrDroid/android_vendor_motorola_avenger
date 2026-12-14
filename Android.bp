@@ -1049,3 +1049,112 @@ cc_prebuilt_binary {
     }),
 }
 
+// Keep these four RETEU ABI candidates in embedded ODM. Unique module names
+// retain the source variants and preserve the original vendor ELF SONAMEs.
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.display.composer3-V1-ndk_marvel_compat",
+    owner: "motorola",
+    stem: "vendor.qti.hardware.display.composer3-V1-ndk",
+    enabled: marvel_reteu_enabled,
+    device_specific: true,
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/vendor.qti.hardware.display.composer3-V1-ndk.so"],
+        default: [],
+    }),
+    shared_libs: [
+        "libbinder_ndk",
+        "android.hardware.graphics.composer3-V2-ndk",
+        "libc++",
+        "libc",
+        "libm",
+        "libdl",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.display.composer@1.0_marvel_compat",
+    owner: "motorola",
+    stem: "vendor.qti.hardware.display.composer@1.0",
+    enabled: marvel_reteu_enabled,
+    device_specific: true,
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/vendor.qti.hardware.display.composer@1.0.so"],
+        default: [],
+    }),
+    shared_libs: [
+        "android.hardware.graphics.common@1.0",
+        "android.hardware.graphics.common@1.1",
+        "android.hardware.graphics.composer@2.1",
+        "android.hardware.graphics.composer@2.2",
+        "libhidlbase",
+        "liblog",
+        "libutils",
+        "libcutils",
+        "libc++",
+        "libc",
+        "libm",
+        "libdl",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "vendor.qti.hardware.display.mapper@2.0_marvel_compat",
+    owner: "motorola",
+    stem: "vendor.qti.hardware.display.mapper@2.0",
+    enabled: marvel_reteu_enabled,
+    device_specific: true,
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/vendor.qti.hardware.display.mapper@2.0.so"],
+        default: [],
+    }),
+    shared_libs: [
+        "android.hardware.graphics.common@1.0",
+        "android.hardware.graphics.common@1.1",
+        "android.hardware.graphics.mapper@2.0",
+        "android.hardware.graphics.mapper@2.1",
+        "vendor.qti.hardware.display.mapperextensions@1.0",
+        "libhidlbase",
+        "liblog",
+        "libutils",
+        "libcutils",
+        "libc++",
+        "libc",
+        "libm",
+        "libdl",
+    ],
+}
+
+cc_prebuilt_library_shared {
+    name: "libtensorflowlite_c_marvel_compat",
+    owner: "motorola",
+    stem: "libtensorflowlite_c",
+    enabled: marvel_reteu_enabled,
+    device_specific: true,
+    compile_multilib: "64",
+    strip: {
+        none: true,
+    },
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/libtensorflowlite_c.so"],
+        default: [],
+    }),
+    shared_libs: [
+        "libm",
+        "liblog",
+        "libdl",
+        "libc",
+    ],
+}
+
