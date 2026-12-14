@@ -300,3 +300,32 @@ KeyMint, radio and RETEU firmware choices are unchanged.
 ## Source-owned display interface follow-up
 
 The active vendor Makefile now selects 39 additional generated QTI display interface vendor variants. Matching available interface hashes and versioned imports were checked against the actual RETEU ARM64 ELFs and the LineageOS interface projects selected by crDroid's manifest. Composer3 V1 (different imported Composer3 version), HIDL composer 1.0 and mapper 2.0 remain unresolved. Stock display implementations and helpers remain unchanged. The source-owned total is 146; the raw copy list contains 2,309 rules, with 100 projected unresolved paths from the December 14 graph. No complete generated graph or runtime test is claimed. The device's existing setup-makefiles.py now stages the native extract-utils output directly from the retained blob directory without replacing active packaging.
+
+## Native extract-utils packaging integration
+
+The generated RETEU archive supplied on December 14 contained 1,447 modules.
+The integrated child namespace in `proprietary/Android.bp` retains 1,346
+ordinary modules (1,062 shared libraries, 227 executables, 57 shell scripts)
+with their extracted dependencies and normal ELF checks enabled. It is
+exported and enabled only for Marvel. Four nonoverlapping same-name
+module identities receive a Marvel suffix; their installed stems are
+unchanged. Five 32-bit files and the extension JAR retain their raw
+copy rules. Existing global preferred prebuilts, signed applications,
+APEX, firmware, boot and VINTF ownership stay intact.
+
+The last 96 source-owned libraries are first conventional integration
+candidates, not proven ABI replacements. Four retained compatibility
+ELFs (display composer3 V1, HIDL composer 1.0, mapper 2.0 and TensorFlow
+Lite C) are installed by unique, checked prebuilt modules in the
+existing embedded ODM. Generated consumers reference the retained
+compatibility modules. No OEM binary is patched or deleted.
+
+The active raw copy count is 863 (originally 2,455). The exact old
+246 copy/source intersections are eliminated in the static projection;
+none of the 1,346 new module destinations intersects the previous
+direct Soong install recipes. This is not a new successful Soong/Kati
+run. The first graph-only check must verify actual source selector
+availability, namespace/partition variant resolution and ELF dependency
+availability. A native build must then establish the actual ABI checks.
+The remaining raw DSP/32-bit/custom paths still require the existing
+raw-ELF copy setting; do not remove it prematurely.
