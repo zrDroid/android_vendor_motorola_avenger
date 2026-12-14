@@ -1049,6 +1049,27 @@ cc_prebuilt_binary {
     }),
 }
 
+// RETEU NXP StrongBox uses KeyMint V3; keep its stock utility ABI instead
+// of the platform utility's KeyMint V4 dependency.
+cc_prebuilt_library_shared {
+    name: "lib_android_keymaster_keymint_utils",
+    defaults: ["marvel_reteu_prebuilt_defaults"],
+    prefer: true,
+    srcs: select(soong_config_variable("marvel", "use_reteu_prebuilts"), {
+        true: ["proprietary/vendor/lib64/lib_android_keymaster_keymint_utils.so"],
+        default: [],
+    }),
+    shared_libs: [
+        "android.hardware.security.keymint-V3-ndk",
+        "libbase",
+        "libhardware",
+        "libc++",
+        "libc",
+        "libm",
+        "libdl",
+    ],
+}
+
 // Keep these four RETEU ABI candidates in embedded ODM. Unique module names
 // retain the source variants and preserve the original vendor ELF SONAMEs.
 cc_prebuilt_library_shared {
