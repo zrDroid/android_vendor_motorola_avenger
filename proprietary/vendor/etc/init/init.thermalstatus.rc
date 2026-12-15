@@ -1,8 +1,0 @@
-service vendor.thermalstatus /vendor/bin/hw/com.motorola.thermalstatus@service
-    class hal
-    user root
-    group root system
-
-on property:persist.vendor.thermalstatus.enable=false
-    restart vendor.thermalstatus
-
