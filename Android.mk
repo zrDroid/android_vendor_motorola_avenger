@@ -10,6 +10,7 @@ LOCAL_MODULE_CLASS := EXECUTABLES
 LOCAL_MODULE_PATH := $(TARGET_OUT_VENDOR)/bin
 LOCAL_MODULE_STEM := motobox
 LOCAL_SRC_FILES := proprietary/vendor/bin/motobox
+LOCAL_SHARED_LIBRARIES := libc++ libexpat liblog
 LOCAL_MODULE_SYMLINKS := \
     bootloaderlog \
     expat \
