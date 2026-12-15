@@ -2652,3 +2652,7 @@ PRODUCT_PACKAGES += \
     xtwifi-client \
     zui_power_off_alarm \
     dpmd
+
+PRODUCT_PACKAGES += \
+    libprotobuf-cpp-full-21.7 \
+    libprotobuf-cpp-lite-21.7
