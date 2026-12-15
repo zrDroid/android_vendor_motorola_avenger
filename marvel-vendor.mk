@@ -227,8 +227,6 @@ PRODUCT_COPY_FILES += \
     vendor/motorola/marvel/proprietary/vendor/etc/init/android.hardware.thermal-service.qti.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.thermal-service.qti.rc \
     vendor/motorola/marvel/proprietary/vendor/etc/init/android.hardware.usb-service.qti.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.usb-service.qti.rc \
     vendor/motorola/marvel/proprietary/vendor/etc/init/android.hardware.weaver-service.nxp.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.weaver-service.nxp.rc \
-    vendor/motorola/marvel/proprietary/vendor/etc/init/android.hardware.wifi-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.wifi-service.rc \
-    vendor/motorola/marvel/proprietary/vendor/etc/init/android.hardware.wifi.supplicant-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/android.hardware.wifi.supplicant-service.rc \
     vendor/motorola/marvel/proprietary/vendor/etc/init/boringssl_self_test.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/boringssl_self_test.rc \
     vendor/motorola/marvel/proprietary/vendor/etc/init/cas-default.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/cas-default.rc \
     vendor/motorola/marvel/proprietary/vendor/etc/init/cnd.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/cnd.rc \
@@ -243,7 +241,6 @@ PRODUCT_COPY_FILES += \
     vendor/motorola/marvel/proprietary/vendor/etc/init/dms-service.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/dms-service.rc \
     vendor/motorola/marvel/proprietary/vendor/etc/init/dpmQmiMgr.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/dpmQmiMgr.rc \
     vendor/motorola/marvel/proprietary/vendor/etc/init/fingerprint-goodix.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/fingerprint-goodix.rc \
-    vendor/motorola/marvel/proprietary/vendor/etc/init/hostapd.android.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hostapd.android.rc \
     vendor/motorola/marvel/proprietary/vendor/etc/init/hw/init.mmi.charge_only.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.mmi.charge_only.rc \
     vendor/motorola/marvel/proprietary/vendor/etc/init/hw/init.mmi.chipset.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.mmi.chipset.rc \
     vendor/motorola/marvel/proprietary/vendor/etc/init/hw/init.mmi.debug.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/hw/init.mmi.debug.rc \
@@ -644,7 +641,6 @@ PRODUCT_COPY_FILES += \
     vendor/motorola/marvel/proprietary/vendor/etc/wifi/wcn6450/WCNSS_evt_cfg.ini:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wcn6450/WCNSS_evt_cfg.ini \
     vendor/motorola/marvel/proprietary/vendor/etc/wifi/wcn6450/WCNSS_qcom_cfg.ini:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wcn6450/WCNSS_qcom_cfg.ini \
     vendor/motorola/marvel/proprietary/vendor/etc/wifi/wfdr2_regex.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wfdr2_regex.conf \
-    vendor/motorola/marvel/proprietary/vendor/etc/wifi/wpa_supplicant.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant.conf \
     vendor/motorola/marvel/proprietary/vendor/etc/wifi/wpa_supplicant_overlay.conf:$(TARGET_COPY_OUT_VENDOR)/etc/wifi/wpa_supplicant_overlay.conf \
     vendor/motorola/marvel/proprietary/vendor/etc/xtwifi.conf:$(TARGET_COPY_OUT_VENDOR)/etc/xtwifi.conf \
     vendor/motorola/marvel/proprietary/vendor/firmware/CAMERA_ICP.b00:$(TARGET_COPY_OUT_VENDOR)/firmware/CAMERA_ICP.b00 \
@@ -1673,9 +1669,6 @@ PRODUCT_PACKAGES += \
     libwfduibcsrc_vendor \
     libwfduibcsrcinterface_vendor \
     libwfdutils_proprietary \
-    libwifi-hal-ctrl \
-    libwifi-hal-qcom \
-    libwifi-hal \
     libwifiobserver \
     libwms \
     libwpa_client \
@@ -2254,9 +2247,6 @@ PRODUCT_PACKAGES += \
     android.hardware.sensors-multihal.xml \
     android.hardware.thermal-service.qti.xml \
     android.hardware.usb-service.qti.xml \
-    android.hardware.wifi-service.xml \
-    android.hardware.wifi.hostapd.xml \
-    android.hardware.wifi.supplicant.xml \
     atfwd-saidl.xml \
     bluetooth_audio.xml \
     bttpi-saidl.xml \
@@ -2370,7 +2360,6 @@ PRODUCT_PACKAGES += \
     capsense_reset \
     cdsprpcd \
     charge_only_mode \
-    checkpoint_gc \
     cnd \
     cnss-daemon \
     cnss_cli \
@@ -2421,7 +2410,6 @@ PRODUCT_PACKAGES += \
     hardware_revisions \
     hdcp1prov \
     hdcp2p2prov \
-    hostapd_cli \
     android.hardware.audio.service \
     android.hardware.audio.service_64 \
     android.hardware.biometrics.face-service.face-isv \
@@ -2441,15 +2429,13 @@ PRODUCT_PACKAGES += \
     android.hardware.security.keymint-service-qti \
     android.hardware.security.keymint-service.strongbox-nxp \
     android.hardware.sensors-service.multihal \
-    android.hardware.thermal-service.qti \
+    android.hardware.thermal-service.qti_marvel \
     android.hardware.usb-service.qti \
     android.hardware.weaver-service.nxp-qti \
-    android.hardware.wifi-service \
     capabilityconfigstoretest \
     com.motorola.hardware.display.panel-service \
     com.motorola.hardware.display.touch-service \
     com.motorola.thermalstatus@service \
-    hostapd \
     motorola.hardware.fdr-service \
     motorola.hardware.haptic-service \
     motorola.hardware.health-service \
@@ -2489,7 +2475,6 @@ PRODUCT_PACKAGES += \
     vendor.qti.memory.pasrmanager-service \
     vendor.qti.psiclient@1.0-service \
     vendor.zuialarm.hardware.alarm@1.0-service \
-    wpa_supplicant \
     ims-dataservice-daemon \
     ims_rtp_daemon \
     imsdaemon \

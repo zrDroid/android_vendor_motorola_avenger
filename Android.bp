@@ -5,6 +5,13 @@
 soong_namespace {
     imports: [
         "device/motorola/marvel",
+        "hardware/motorola",
+        "hardware/qcom-caf/sm8650",
+        "hardware/qcom-caf/wlan/qcwcn",
+        "hardware/qcom-caf/wlan",
+        "vendor/qcom/opensource/commonsys/display",
+        "vendor/qcom/opensource/commonsys-intf/display",
+        "vendor/qcom/opensource/dataservices",
     ],
 }
 
@@ -28265,92 +28272,6 @@ cc_prebuilt_library_shared {
 }
 
 cc_prebuilt_library_shared {
-    name: "libwifi-hal-ctrl",
-    owner: "motorola",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libwifi-hal-ctrl.so",
-            ],
-            shared_libs: [
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libwifi-hal-qcom",
-    owner: "motorola",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libwifi-hal-qcom.so",
-            ],
-            shared_libs: [
-                "libnetutils",
-                "liblog",
-                "libcld80211",
-                "libwifi-hal-ctrl",
-                "libcrypto",
-                "libcutils",
-                "libnl",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
-    name: "libwifi-hal",
-    owner: "motorola",
-    strip: {
-        none: true,
-    },
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/lib64/libwifi-hal.so",
-            ],
-            shared_libs: [
-                "libcld80211",
-                "libcrypto",
-                "libbase",
-                "libcutils",
-                "liblog",
-                "libnl",
-                "libutils",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_library_shared {
     name: "libwifiobserver",
     owner: "motorola",
     strip: {
@@ -44687,33 +44608,6 @@ prebuilt_etc_xml {
 }
 
 prebuilt_etc_xml {
-    name: "android.hardware.wifi-service.xml",
-    owner: "motorola",
-    src: "proprietary/vendor/etc/vintf/manifest/android.hardware.wifi-service.xml",
-    filename_from_src: true,
-    sub_dir: "vintf/manifest",
-    soc_specific: true,
-}
-
-prebuilt_etc_xml {
-    name: "android.hardware.wifi.hostapd.xml",
-    owner: "motorola",
-    src: "proprietary/vendor/etc/vintf/manifest/android.hardware.wifi.hostapd.xml",
-    filename_from_src: true,
-    sub_dir: "vintf/manifest",
-    soc_specific: true,
-}
-
-prebuilt_etc_xml {
-    name: "android.hardware.wifi.supplicant.xml",
-    owner: "motorola",
-    src: "proprietary/vendor/etc/vintf/manifest/android.hardware.wifi.supplicant.xml",
-    filename_from_src: true,
-    sub_dir: "vintf/manifest",
-    soc_specific: true,
-}
-
-prebuilt_etc_xml {
     name: "atfwd-saidl.xml",
     owner: "motorola",
     src: "proprietary/vendor/etc/vintf/manifest/atfwd-saidl.xml",
@@ -46375,14 +46269,6 @@ cc_prebuilt_binary {
     soc_specific: true,
 }
 
-sh_binary {
-    name: "checkpoint_gc",
-    owner: "motorola",
-    src: "proprietary/vendor/bin/checkpoint_gc",
-    filename: "checkpoint_gc",
-    soc_specific: true,
-}
-
 cc_prebuilt_binary {
     name: "cnd",
     owner: "motorola",
@@ -47742,32 +47628,6 @@ cc_prebuilt_binary {
 }
 
 cc_prebuilt_binary {
-    name: "hostapd_cli",
-    owner: "motorola",
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/bin/hostapd_cli",
-            ],
-            shared_libs: [
-                "libcutils",
-                "liblog",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    strip: {
-        none: true,
-    },
-    prefer: true,
-    soc_specific: true,
-}
-
-cc_prebuilt_binary {
     name: "android.hardware.audio.service",
     owner: "motorola",
     target: {
@@ -48446,7 +48306,8 @@ cc_prebuilt_binary {
 }
 
 cc_prebuilt_binary {
-    name: "android.hardware.thermal-service.qti",
+    name: "android.hardware.thermal-service.qti_marvel",
+    stem: "android.hardware.thermal-service.qti",
     owner: "motorola",
     target: {
         android_arm64: {
@@ -48522,41 +48383,6 @@ cc_prebuilt_binary {
                 "libbinder_ndk",
                 "liblog",
                 "ese_weaver",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    strip: {
-        none: true,
-    },
-    prefer: true,
-    relative_install_path: "hw",
-    soc_specific: true,
-}
-
-cc_prebuilt_binary {
-    name: "android.hardware.wifi-service",
-    owner: "motorola",
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/bin/hw/android.hardware.wifi-service",
-            ],
-            shared_libs: [
-                "libbase",
-                "libbinder_ndk",
-                "libcutils",
-                "liblog",
-                "libnl",
-                "libutils",
-                "libwifi-hal",
-                "libwifi-system-iface",
-                "libxml2",
-                "android.hardware.wifi-V1-ndk",
                 "libc++",
                 "libc",
                 "libm",
@@ -48686,40 +48512,6 @@ cc_prebuilt_binary {
                 "com.motorola.thermalstatus-V1-ndk_platform",
                 "liblog",
                 "libhidlbase",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    strip: {
-        none: true,
-    },
-    prefer: true,
-    relative_install_path: "hw",
-    soc_specific: true,
-}
-
-cc_prebuilt_binary {
-    name: "hostapd",
-    owner: "motorola",
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/bin/hw/hostapd",
-            ],
-            shared_libs: [
-                "libcutils",
-                "liblog",
-                "libcrypto",
-                "libssl",
-                "libnl",
-                "android.hardware.wifi.hostapd-V1-ndk",
-                "libbase",
-                "libutils",
-                "libbinder_ndk",
                 "libc++",
                 "libc",
                 "libm",
@@ -50124,45 +49916,6 @@ cc_prebuilt_binary {
                 "libhidltransport",
                 "vendor.zuialarm.hardware.alarm@1.0",
                 "libhwbinder",
-                "libc++",
-                "libc",
-                "libm",
-                "libdl",
-            ],
-        },
-    },
-    compile_multilib: "64",
-    strip: {
-        none: true,
-    },
-    prefer: true,
-    relative_install_path: "hw",
-    soc_specific: true,
-}
-
-cc_prebuilt_binary {
-    name: "wpa_supplicant",
-    owner: "motorola",
-    target: {
-        android_arm64: {
-            srcs: [
-                "proprietary/vendor/bin/hw/wpa_supplicant",
-            ],
-            shared_libs: [
-                "libcutils",
-                "liblog",
-                "libcrypto",
-                "libssl",
-                "libkeystore-engine-wifi-hidl",
-                "libkeystore-wifi-hidl",
-                "libnl",
-                "libcert_parse.wpa_s",
-                "android.hardware.wifi.supplicant-V2-ndk",
-                "android.system.keystore2-V1-ndk",
-                "libutils",
-                "libbase",
-                "libbinder_ndk",
-                "vendor.qti.hardware.wifi.supplicant-V1-ndk",
                 "libc++",
                 "libc",
                 "libm",
